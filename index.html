@@ -1,602 +1,957 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Pradyumna Kumar Sahoo | Research & Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --sidebar-bg: #1e3d59;      /* Deep Teal */
-            --sidebar-text: #f5f0e1;    /* Off white */
-            --accent-color: #ff6e40;    /* Coral / Orange */
-            --bg-color: #f9f9f9;        /* Light Gray */
-            --text-main: #333333;       /* Dark Gray */
-            --text-muted: #666666;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Pradyumna Kumar Sahoo | Nonlinear Dynamics & Vibration Research</title>
+<meta name="description" content="Dr. Pradyumna Kumar Sahoo — MSCA Postdoctoral Researcher at BME Budapest working on nonlinear dynamics, vibrational control, fluid–structure interaction and control-based continuation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   THEME — change colours here
+   ========================================================= */
+:root{
+  --ink:#0f2a3d;          /* deep teal-navy (headings, hero) */
+  --ink-2:#1e3d59;        /* your original sidebar teal */
+  --accent:#ff6e40;       /* coral */
+  --accent-soft:#fff1eb;
+  --sea:#2a9d8f;          /* secondary teal */
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --text:#24313d;
+  --muted:#5f6b76;
+  --line:#e6e9ee;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(15,42,61,.04),0 8px 28px rgba(15,42,61,.07);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px}
+a{color:var(--ink-2)}
+a:hover{color:var(--accent)}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--ink);line-height:1.2;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* ---------- Top bar (Google-Sites style) ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;height:68px;display:flex;align-items:center;
+  background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.topbar.scrolled{border-color:var(--line);background:rgba(255,255,255,.94)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.brand span{font-family:'Fraunces',serif;font-size:1.08rem}
+.iconnav{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.iconnav a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--ink-2);transition:background .2s,color .2s}
+.iconnav a:hover{background:#eef2f6;color:var(--ink)}
+.iconnav a.active{background:var(--ink);color:#fff}
+.iconnav svg{width:21px;height:21px}
+.iconnav a::after{content:attr(data-label);position:absolute;top:52px;left:50%;transform:translate(-50%,-4px);
+  background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.iconnav a:hover::after,.iconnav a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 
-        body {
-            margin: 0;
-            font-family: 'Open Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            display: flex;
-        }
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:640px;padding:140px 0 90px;color:#eaf2f7;overflow:hidden;
+  background:radial-gradient(1200px 600px at 85% 20%,#1f5170 0%,transparent 60%),linear-gradient(135deg,#0b1f2e 0%,#0f2a3d 45%,#163d57 100%)}
+#heroArt{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.hero-photo{width:230px;height:230px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 10px rgba(255,110,64,.25),0 20px 50px rgba(0,0,0,.35)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb59c;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+.hero h1{color:#fff;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:600;margin-bottom:14px}
+.hero .role{font-size:1.12rem;color:#c8d9e6;max-width:640px;margin:0 0 26px}
+.hero .role b{color:#fff;font-weight:600}
+.quote{border-left:3px solid var(--accent);padding:6px 0 6px 16px;margin:0 0 30px;max-width:620px}
+.quote .sa{font-size:1.15rem;color:#fff;font-weight:600}
+.quote .en{font-size:.95rem;color:#a9c0d1;font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .2s,background .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(255,110,64,.35)}
+.btn-primary:hover{color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-2px)}
+.hero-links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.hero-links a{font-size:.82rem;font-weight:600;color:#cfe0ec;text-decoration:none;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.hero-links a:hover{background:#fff;color:var(--ink)}
 
-        /* Sidebar Navigation */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 280px;
-            height: 100vh;
-            background-color: var(--sidebar-bg);
-            color: var(--sidebar-text);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 40px;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-            overflow-y: auto;
-        }
+/* ---------- Generic sections ---------- */
+section.block{padding:84px 0}
+section.block.alt{background:#fff}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.sec-icon{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--ink-2),var(--sea));box-shadow:0 10px 24px rgba(30,61,89,.25)}
+.sec-icon svg{width:26px;height:26px}
+.sec-head h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
 
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 3px solid var(--accent-color);
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
+/* Section banner (image strip like Google Sites) */
+.banner{position:relative;height:220px;border-radius:var(--radius);overflow:hidden;margin-bottom:40px;
+  background:linear-gradient(120deg,#0f2a3d,#1e4e6b 60%,#2a6f86);box-shadow:var(--shadow)}
+.banner canvas{position:absolute;inset:0;width:100%;height:100%}
+/* To use your own photo on any banner, add: style="--photo:url('your_photo.jpg')" to the .banner div */
+.banner::before{content:"";position:absolute;inset:0;background:var(--photo,none) center/cover no-repeat;z-index:1}
+.banner::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(11,31,46,.85) 0%,rgba(11,31,46,.35) 55%,rgba(11,31,46,0) 100%)}
+.banner .cap{position:absolute;z-index:3;left:36px;bottom:30px;right:36px;color:#fff}
+.banner .cap .k{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb59c;font-weight:700}
+.banner .cap h3{color:#fff;font-size:clamp(1.3rem,2.4vw,1.8rem);margin-top:6px;max-width:640px;font-weight:500}
 
-        .sidebar h2 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.4em;
-            text-align: center;
-            margin: 0 15px 10px 15px;
-            color: #ffffff;
-        }
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
 
-        .sidebar p {
-            font-size: 0.9em;
-            text-align: center;
-            margin: 0 20px 20px 20px;
-            color: #b3c6d6;
-        }
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.lead{font-size:1.1rem;color:var(--text)}
+.focus{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,var(--accent-soft),#fff);border:1px solid #ffd9cb;border-radius:14px;padding:18px 20px;margin-top:22px}
+.focus svg{flex:none;width:24px;height:24px;color:var(--accent);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--ink);line-height:1.1}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:500}
+.news h3{font-size:1.2rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.news h3 svg{width:20px;height:20px;color:var(--accent)}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{position:relative;padding:0 0 18px 22px;border-left:2px solid var(--line);margin-left:6px}
+.news li:last-child{padding-bottom:0}
+.news li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.news .d{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.news p{margin:2px 0 0;font-size:.93rem}
 
-        .nav-links {
-            list-style: none;
-            padding: 0;
-            width: 100%;
-        }
+/* ---------- Research ---------- */
+.topic{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.topic:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(15,42,61,.12)}
+.topic .ti{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#eef5f8;color:var(--ink-2);margin-bottom:16px}
+.topic .ti svg{width:24px;height:24px}
+.topic h3{font-size:1.12rem;margin-bottom:8px}
+.topic p{margin:0;font-size:.92rem;color:var(--muted)}
+.feature{display:grid;grid-template-columns:1.3fr 1fr;gap:0;overflow:hidden;padding:0;margin:40px 0}
+.feature .ft{padding:34px}
+.feature .fa{position:relative;min-height:260px;background:#0f2a3d}
+.feature .fa canvas{position:absolute;inset:0;width:100%;height:100%}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:#d24d22}
+.feature h3{font-size:1.45rem;margin:14px 0 10px}
+.fund{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.fund div b{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--ink)}
+.fund div span{font-size:.8rem;color:var(--muted)}
 
-        .nav-links li {
-            width: 100%;
-        }
+.timeline{position:relative;margin-top:10px}
+.tl-item{display:grid;grid-template-columns:170px 1fr;gap:26px;padding:22px 0;border-top:1px solid var(--line)}
+.tl-item:first-child{border-top:none}
+.tl-date{font-weight:700;font-size:.85rem;color:var(--accent)}
+.tl-date small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.tl-body h4{margin:0 0 6px;font-size:1.08rem;color:var(--ink)}
+.inst{display:flex;align-items:center;gap:10px;color:var(--muted);font-style:italic;font-size:.93rem;margin-bottom:8px}
+.inst img{height:32px;width:auto;object-fit:contain}
+.tl-body p{margin:0;font-size:.95rem}
 
-        .nav-links a {
-            display: block;
-            padding: 15px 30px;
-            color: var(--sidebar-text);
-            text-decoration: none;
-            font-weight: 600;
-            font-family: 'Montserrat', sans-serif;
-            transition: background 0.3s, padding-left 0.3s;
-            border-left: 4px solid transparent;
-        }
+/* ---------- Gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.g-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.g-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(15,42,61,.14)}
+.g-media{position:relative;height:220px;background:#0b1f2e}
+.g-media video,.g-media img,.g-media canvas{width:100%;height:100%;object-fit:cover}
+.g-media video{object-fit:contain;background:#000}
+.g-tag{position:absolute;top:12px;left:12px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink)}
+.g-body{padding:20px 22px 24px}
+.g-body h3{font-size:1.05rem;margin-bottom:6px}
+.g-body p{margin:0;font-size:.9rem;color:var(--muted)}
 
-        .nav-links a:hover {
-            background-color: rgba(255, 255, 255, 0.05);
-            border-left: 4px solid var(--accent-color);
-            padding-left: 35px;
-            color: #ffffff;
-        }
+/* ---------- Publications ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 .9rem 'Plus Jakarta Sans',sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.tab svg{width:16px;height:16px}
+.tab .n{font-size:.75rem;background:#eef2f6;border-radius:999px;padding:1px 8px}
+.tab:hover{border-color:var(--ink-2)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.on .n{background:rgba(255,255,255,.18)}
+.pub-group{margin-bottom:34px}
+.pub-group>h3{font-size:1.25rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.pub-group>h3 svg{width:22px;height:22px;color:var(--accent)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+.pub:hover{border-color:#cfd8e2;box-shadow:var(--shadow)}
+.pub .yr{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--ink-2)}
+.pub .t{font-weight:600;color:var(--ink);margin-bottom:4px}
+.pub .a{font-size:.9rem;color:var(--muted)}
+.pub .a b{color:var(--text)}
+.pub .v{font-size:.88rem;font-style:italic;color:var(--text);margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef5f8;color:var(--ink-2);text-decoration:none}
+.chip.hot{background:var(--accent-soft);color:#c9481f}
+a.chip:hover{background:var(--ink);color:#fff}
+.todo{border-style:dashed;background:#fcfcfd}
+.todo .t{color:var(--muted)}
 
-        /* Main Content Area */
-        .main-content {
-            margin-left: 280px;
-            padding: 50px 80px;
-            width: calc(100% - 280px);
-            box-sizing: border-box;
-        }
+/* ---------- Teaching ---------- */
+.course-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.course-list span{font-size:.82rem;padding:5px 12px;border-radius:8px;background:#f1f4f7;border:1px solid var(--line)}
+.course-list span i{font-style:normal;font-size:.7rem;font-weight:700;color:var(--accent);margin-left:6px}
+.t-card h3{font-size:1.1rem;margin-bottom:2px}
+.t-card .r{font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.philo{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:linear-gradient(135deg,#0f2a3d,#1e4e6b);color:#dce8f0;border:none}
+.philo svg{width:40px;height:40px;color:#ffb59c}
+.philo h3{color:#fff;font-size:1.15rem;margin-bottom:4px}
+.philo p{margin:0;font-size:.95rem}
 
-        section {
-            margin-bottom: 60px;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
-        }
+/* ---------- Education ---------- */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.edu .card{position:relative;padding-top:34px}
+.edu .lvl{position:absolute;top:-14px;left:24px;background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;padding:5px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(255,110,64,.35)}
+.edu h3{font-size:1.1rem;margin-bottom:4px}
+.edu .yrs{font-size:.85rem;font-weight:700;color:var(--sea);margin-bottom:10px}
+.edu p{font-size:.92rem;margin:8px 0 0}
 
-        h1.section-title {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--sidebar-bg);
-            font-size: 2em;
-            border-bottom: 3px solid var(--accent-color);
-            padding-bottom: 10px;
-            margin-top: 0;
-            margin-bottom: 30px;
-            display: inline-block;
-        }
+/* ---------- Skills ---------- */
+.skill-group h3{font-size:1.05rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skill-group h3 svg{width:20px;height:20px;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.85rem;font-weight:500;padding:6px 13px;border-radius:10px;background:#fff;border:1px solid var(--line)}
 
-        /* Institute Logo Layout */
-        .institute-container {
-            display: flex;
-            align-items: center; /* Centers the logo and text vertically */
-            gap: 12px; /* Controls the space between the logo and the name */
-            margin-bottom: 10px;
-        }
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.c-item{display:flex;gap:14px;align-items:flex-start}
+.c-item .ci{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eef5f8;color:var(--ink-2)}
+.c-item .ci svg{width:22px;height:22px}
+.c-item h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c-item p{margin:0;font-size:.95rem;word-break:break-word}
+.profiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.profiles a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;transition:all .2s}
+.profiles a:hover{background:var(--ink);color:#fff;transform:translateY(-3px);border-color:var(--ink)}
+.profiles .badge{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.collab{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid #ffd9cb}
+.collab h3{font-size:1.2rem;margin-bottom:4px}
+.collab p{margin:0;color:var(--muted)}
+.visitors{text-align:center;margin-top:40px}
+.visitors h4{font-family:'Fraunces',serif;color:var(--ink);font-size:1.1rem;margin:0 0 14px}
 
-        .institute-logo {
-            height: 35px; /* Adjust this number to make the logos larger or smaller */
-            width: auto;
-            object-fit: contain; /* Ensures the logo doesn't stretch */
-        }
-        
-        /* Remove bottom margin when inside the container to keep it neat */
-        .institute-container .item-subtitle {
-            margin-bottom: 0; 
-        }
-        
-        /* Timeline / Item layout */
-        .item {
-            margin-bottom: 25px;
-        }
+footer{background:#0b1f2e;color:#9fb4c4;padding:34px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#cfe0ec;text-decoration:none}
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-        }
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
 
-        .item-title {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: var(--sidebar-bg);
-        }
-
-        .item-date {
-            font-weight: 600;
-            color: var(--accent-color);
-            background: #fff0eb;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
-        }
-
-        .item-subtitle {
-            font-style: italic;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .item-desc {
-            line-height: 1.6;
-        }
-
-        ul.pub-list li {
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .highlight-box {
-            background-color: #f0f7f9;
-            border-left: 4px solid var(--sidebar-bg);
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 0 5px 5px 0;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        /* Important Links Section */
-        .links-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .profile-link {
-            display: inline-block;
-            padding: 12px 25px;
-            background-color: var(--sidebar-bg);
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            font-family: 'Montserrat', sans-serif;
-            transition: background-color 0.3s, transform 0.2s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .profile-link:hover {
-            background-color: var(--accent-color);
-            transform: translateY(-3px);
-            color: #ffffff;
-        }
-        /* Research Gallery Section */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .gallery-card {
-            background: #ffffff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            border: 1px solid #eaeaea;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .gallery-media {
-            width: 100%;
-            height: 200px; /* Fixed height for uniformity */
-            object-fit: cover;
-            background-color: #e9ecef; /* Placeholder color */
-            display: block;
-        }
-
-        /* Styling for video elements specifically */
-        video.gallery-media {
-            object-fit: contain; 
-            background-color: #000;
-        }
-
-        .gallery-content {
-            padding: 20px;
-        }
-
-        .gallery-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1em;
-            color: var(--sidebar-bg);
-            margin: 0 0 10px 0;
-            font-weight: 600;
-        }
-
-        .gallery-desc {
-            font-size: 0.9em;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin: 0;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 900px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                padding-bottom: 20px;
-            }
-            .main-content {
-                margin-left: 0;
-                width: 100%;
-                padding: 30px 20px;
-            }
-            .item-header {
-                flex-direction: column;
-            }
-            .item-date {
-                margin-top: 5px;
-                display: inline-block;
-            }
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.feature{grid-template-columns:1fr}
+  .edu{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .profiles{grid-template-columns:repeat(3,1fr)}
+  .brand span{display:none}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{gap:8px}
+  .iconnav{overflow-x:auto;scrollbar-width:none}
+  .iconnav::-webkit-scrollbar{display:none}
+  .iconnav a{width:38px;height:38px}
+  .iconnav a::after{display:none}
+  .hero{padding:110px 0 70px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:28px;text-align:left}
+  .hero-photo{width:150px;height:150px}
+  .g2,.g3,.g4,.stats{grid-template-columns:1fr 1fr}
+  .tl-item{grid-template-columns:1fr;gap:6px}
+  .pub{grid-template-columns:1fr;gap:4px}
+  .profiles{grid-template-columns:repeat(2,1fr)}
+  .banner{height:170px}
+  section.block{padding:60px 0}
+}
+@media (max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 
-    <nav class="sidebar">
-        <img src="photo_6280718706770293613_w.jpg" alt="Dr. Pradyumna Kumar Sahoo" class="profile-pic">
-        <h2>Dr. Pradyumna Kumar Sahoo</h2>
-        <p>Postdoctoral Researcher<br>Applied Mechanics</p>
-        
-        <ul class="nav-links">
-            <li><a href="#about">About & Contact</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#gallery">Research Galéria</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#publications">Publications & Patents</a></li>
-            <li><a href="#teaching">Teaching</a></li>
-            <li><a href="#skills">Skills & Interests</a></li>
-            <li><a href="#links">Important Links</a></li>
-        </ul>
+<!-- ================= ICON SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 4-12 2 4h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="1.5"/><path d="M12 16v5M8 21h8"/><path d="m6 12 3-3 3 2 5-5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-chaos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c0-3 2-5 4.5-5S21 9 21 12s-2 5-4.5 5S12 15 12 12s-2-5-4.5-5S3 9 3 12s2 5 4.5 5S12 15 12 12z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M17 5.5 19.5 8"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.7 3.5 6"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a href="#home" class="brand">
+      <img src="photo_6280718706770293613_w.jpg" alt="">
+      <span>Pradyumna Kumar Sahoo</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="iconnav">
+        <li><a href="#home" data-label="Home" aria-label="Home"><svg><use href="#i-home"/></svg></a></li>
+        <li><a href="#about" data-label="About" aria-label="About"><svg><use href="#i-user"/></svg></a></li>
+        <li><a href="#research" data-label="Research" aria-label="Research"><svg><use href="#i-wave"/></svg></a></li>
+        <li><a href="#gallery" data-label="Gallery" aria-label="Research gallery"><svg><use href="#i-image"/></svg></a></li>
+        <li><a href="#publications" data-label="Publications & Talks" aria-label="Publications and talks"><svg><use href="#i-book"/></svg></a></li>
+        <li><a href="#teaching" data-label="Teaching" aria-label="Teaching"><svg><use href="#i-board"/></svg></a></li>
+        <li><a href="#education" data-label="Education" aria-label="Education"><svg><use href="#i-cap"/></svg></a></li>
+        <li><a href="#skills" data-label="Skills" aria-label="Skills and interests"><svg><use href="#i-tool"/></svg></a></li>
+        <li><a href="#contact" data-label="Contact" aria-label="Contact"><svg><use href="#i-mail"/></svg></a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <div class="main-content">
-        <div style="margin-bottom: 40px; padding: 20px 40px; background-color: #ffffff; border-radius: 8px; border-left: 4px solid var(--accent-color); box-shadow: 0 2px 15px rgba(0,0,0,0.03); display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px;">
-            <div style="font-size: 1.3em; font-weight: 600; color: var(--sidebar-bg);">
-                "उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः"
-            </div>
-            <div style="color: var(--accent-color); font-weight: bold; font-size: 1.2em;">—</div>
-            <div style="font-style: italic; font-size: 1.05em; color: var(--text-muted);">
-                "Success is achieved through diligent effort, not merely by wishing."
-            </div>
-        </div>
-    
-        <section id="about">
-            <h1 class="section-title">About Me</h1>
-            <p>I am a MOMENTUM MSCA Postdoctoral Researcher @BME, specializing in Nonlinear Dynamics, Vibrational Control, and Fluid-Structure Interaction. My work blends complex theoretical modeling with experimental validation to navigate and control bifurcations in engineering systems.</p>
-            
-            <div class="highlight-box">
-                <strong>Current Focus:</strong> Exploring contro-based continuation.
-            </div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <canvas id="heroArt" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img src="photo_6280718706770293613_w.jpg" alt="Dr. Pradyumna Kumar Sahoo" class="hero-photo">
+    <div>
+      <div class="eyebrow">MSCA Postdoctoral Fellow · BME Budapest</div>
+      <h1>Dr. Pradyumna Kumar Sahoo</h1>
+      <p class="role">Researcher in <b>Nonlinear Dynamics</b>, <b>Vibrational Control</b> and <b>Fluid–Structure Interaction</b>: I combine theoretical modelling and experiments to find and control bifurcations in engineering systems.</p>
+      <div class="quote">
+        <div class="sa">“उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः”</div>
+        <div class="en">Success is achieved through diligent effort, not merely by wishing.</div>
+      </div>
+      <div class="btns">
+        <a href="#research" class="btn btn-primary">Explore my research <svg><use href="#i-arrow"/></svg></a>
+        <a href="#publications" class="btn btn-ghost"><svg><use href="#i-book"/></svg> Publications</a>
+        <a href="#contact" class="btn btn-ghost"><svg><use href="#i-mail"/></svg> Get in touch</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://scholar.google.com/citations?user=N3Nd62QAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://www.researchgate.net/profile/Pradyumna-Sahoo-2" target="_blank" rel="noopener">ResearchGate</a>
+        <a href="https://orcid.org/0000-0002-8703-5972" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/PDiiest" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dr-pradyumna-kumar-sahoo-ph-d-275216146/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="grid-2" style="margin-top: 30px;">
-                <div>
-                    <strong>Email:</strong> <a href="mailto:pradyumna1993@yahoo.com">pradyumna1993@yahoo.com</a>/ <a href="mailto:pksahoo@mm.bme.hu">pksahoo@mm.bme.hu</a><br><br>
-                    <strong>Phone:</strong> (+91) 8240363609 / (+36) 30 563 9849<br>
-                    <!-- <strong>DOB:</strong> 19th May 1993 */-->
-                </div>
-                <div>
-                    <strong>Address:</strong><br>
-                   1111 Budapest Műegyetem rkp. 5.<br>
-                    Budapest, Hungary        
-                </div>
-            </div>
-        </section>
-
-        <section id="research">
-            <h1 class="section-title">Research Experience</h1>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Momentum Marie Skłodowska-Curie Actions Post Doc Fellow</div>
-                    <div class="item-date">Feb 2026 - Present</div>
-                </div>
-                <div class="institute-container">
-                <img src="BEM_logo.png" alt="BME Logo" class="institute-logo">
-                <div class="item-subtitle">Budapest University of Technology and Economics, Budapest</div>
-                </div>
-                <div class="item-desc">
-                    <strong>Project:</strong> <em>Hybrid Framework for Control-Based Continuation with Embedded Local System Identification.</em><br>
-                    Developing a real-time, data-driven methodology for experimentally tracking and analyzing complex bifurcations. Supported by €215,400 project funding by EU MSCA Co-Fund and Magyar Tudományos Akadémia.
-                </div>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Institute Post Doc Fellow</div>
-                    <div class="item-date">June 2024 - Jan 2026</div>
-                </div>
-               <div class="institute-container">
-                <img src="IIT_Bhubaneswar_Logo.png" alt="IIT BBS Logo" class="institute-logo">
-                <div class="item-subtitle">Indian Institute of Technology, Bhubaneswar</div>
-                </div>
-                <div class="item-desc">
-                    <strong>Project:</strong> <em>Energy harvesting from fluid-structure interaction.</em><br>
-                    Broadened energy harvesting bandwidth through fluid-sloshing-augmented dynamics experimentally. Numerically investigated vortex-induced vibration of a cylinder under internal resonance.
-                </div>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Research Associate</div>
-                    <div class="item-date">Aug 2023 - Nov 2023</div>
-                </div>
-                <div class="institute-container">
-                <img src="iit_delhi.png" alt="IIT Delhi Logo" class="institute-logo">
-                <div class="item-subtitle">Indian Institute of Technology, Delhi</div>
-                </div>
-                <div class="item-desc">
-                    Investigated friction-induced vibration in automotive disc brakes utilizing a two-degree-of-freedom beam model. Contributed to the development of a novel 4-for-1 twisting machine for yarn production.
-                </div>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Research Associate</div>
-                    <div class="item-date">May 2023 - July 2023</div>
-                </div>
-                <div class="institute-container">
-                <img src="iit_hyd.png" alt="IIT Hyd Logo" class="institute-logo">
-                <div class="item-subtitle">Indian Institute of Technology, Hyderabad</div>
-                <div>
-                <div class="item-desc">
-                    Studied non-smooth problems using Galerkin-Ivanov Transformation and Lyapunov-type exponent analysis.
-                </div>
-            </div>
-        </section>
-        
-<section id="gallery">
-            <h1 class="section-title">Research Gallery</h1>
-            <p>A visual overview of my experimental setups, numerical simulations, and research phenomena.</p>
-            
-            <div class="gallery-grid">
-                
-                <div class="gallery-card">
-                     <video controls class="gallery-media">
-                        <source src="sloshing_vid.mp4" type="video/mp4">
-                    </video>
-                    <div class="gallery-content">
-                        <h3 class="gallery-title">Energy Harvesting via Sloshing</h3>
-                        <p class="gallery-desc">Experimental setup demonstrating broadened energy harvesting bandwidth through fluid-sloshing-augmented dynamics of a parametrically excited cantilever beam.</p>
-                    </div>
-                </div>
-
-                <div class="gallery-card">
-                    <video controls class="gallery-media">
-                        <source src="Mvi%201341%202.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="gallery-content">
-                        <h3 class="gallery-title">Suppression of Parametric instabilities using Dither</h3>
-                        <p class="gallery-desc">Principl parametric resonance at 14.88 Hz is suppressed by 6 Volt 60 Hz High-frequency excitation.</p>
-                    </div>
-                </div>
-
-                 <div class="gallery-card">
-                     <video controls class="gallery-media">
-                        <source src="Impact%20of%20beam%20with%20elliptical%20obstacle.mp4" type="video/mp4">
-                    </video>
-                    <div class="gallery-content">
-                        <h3 class="gallery-title">Impact of string on an elliptical obstacle</h3>
-                        <p class="gallery-desc">Simulation result of a discontinuous system.</p>
-                    </div>
-                </div>
-                    <div class="gallery-card">
-                    <img src="Route%20to%20chaos%20in%20VIV.png" alt="Disc Brake Vibration" class="gallery-media">
-                    <div class="gallery-content">
-                        <h3 class="gallery-title">Ruelle-Takens-Newhouse route to chaos</h3>
-                        <p class="gallery-desc">Chaotic attractor in vortex-induced vibration of a cantilever beam subjected to a forced excitation.</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-card">
-                    <img src="https://via.placeholder.com/600x400?text=Disc+Brake+Model" alt="Disc Brake Vibration" class="gallery-media">
-                    <div class="gallery-content">
-                        <h3 class="gallery-title">Friction-Induced Vibration</h3>
-                        <p class="gallery-desc">Two-degree-of-freedom beam model detailing parametric base excitation influenced by Stribeck and Mode-coupling instabilities in automotive disc brakes[cite: 94, 95].</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-        
-        <section id="education">
-            <h1 class="section-title">Education</h1>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">PhD, Mechanical Engineering</div>
-                    <div class="item-date">2017 - 2023</div>
-                </div>
-                <div class="institute-container">
-                <img src="iiest_logo.png" alt="IIEST Logo" class="institute-logo">
-                <div class="item-subtitle">Indian Institute of Engineering Science & Technology, Shibpur</div>
-                <div class="item-desc">
-                    <strong>Thesis:</strong> <em>Nonlinear Dynamics and Control of Mechanical Systems by Non-Resonant High Frequency Excitation.</em><br>
-                    Advisor: Dr. Shyamal Chatterjee.
-                </div>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Master of Technology, Mechanical Engineering</div>
-                    <div class="item-date">2015 - 2017</div>
-                </div>
-                <div class="institute-container">
-                <img src="iiest_logo.png" alt="IIEST Logo" class="institute-logo">
-                <div class="item-subtitle">Indian Institute of Engineering Science & Technology, Shibpur</div>
-            <div class="item-desc">
-                    Machine Design specialization (80%).<br>
-                    <strong>Thesis:</strong> <em>Effect of High-Frequency Excitation on Modified Rayleigh Oscillator.</em>
-                </div>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div class="item-title">Bachelor of Technology, Mechanical Engineering</div>
-                    <div class="item-date">2010 - 2014</div>
-                </div>
-                <div class="institute-container">
-                <img src="pmec_logo.png" alt="pmec Logo" class="institute-logo">
-                <div class="item-subtitle">Parala Maharaja Engineering College, Brahmapur</div>
-                <div class="item-desc">
-                    Graduated with 8.49/10 CGPA.<br>
-                    <strong>Project:</strong> <em>Design of a Desiccant Dehumidifier</em>
-                </div>
-            </div>
-        </section>
-
-        <section id="publications">
-            <h1 class="section-title">Publications & Patents</h1>
-            
-            <h3>Journal Articles</h3>
-            <ul class="pub-list">
-                <li><strong>2025</strong> - P. K. Sahoo, S. Roychowdhury, V. Arumuru. <em>Fluid sloshing augmented parametric excitation for enhanced piezoelectric vibration energy harvesting.</em> Sensors and Actuators A: Physical (IF: 4.9).</li>
-                <li><strong>2024</strong> - P. K. Sahoo, S. Chatterjee. <em>Effects and applications of non-resonant high-frequency excitation on nonlinear systems: a literature review.</em> Nonlinear Dynamics (IF: 6).</li>
-                <li><strong>2023</strong> - P. K. Sahoo, S. Chatterjee. <em>Vibrational control and resonance of a nonlinear tilted cantilever beam under multi-harmonic low and high-frequency excitations.</em> CNSNS (IF: 3.8).</li>
-                <li><strong>2023</strong> - P. K. Sahoo, S. Chatterjee. <em>Nonlinear dynamics and control of galloping vibration under unsteady wind flow by high-frequency excitation.</em> CNSNS (IF: 3.8).</li>
-                <li><strong>2021</strong> - P. K. Sahoo, S. Chatterjee. <em>Nonlinear dynamics of vortex-induced vibration of a nonlinear beam under high-frequency excitation.</em> International Journal of Non-Linear Mechanics (IF: 3.2).</li>
-                <li><strong>2021</strong> - P. K. Sahoo, S. Chatterjee. <em>High-frequency vibrational control of principal parametric resonance of a nonlinear cantilever beam: Theory and experiment.</em> Journal of Sound and Vibration (IF: 4.9).</li>
-                <li><strong>2020</strong> - P. K. Sahoo, S. Chatterjee. <em>Effect of high-frequency excitation on friction induced vibration caused by the combined action of velocity-weakening and mode-coupling.</em> Journal of Vibration and Control (IF: 2.5).</li>
-            </ul>
-
-            <h3>Patents</h3>
-            <ul class="pub-list">
-                <li><strong>12/07/2024</strong> - Portable 5-Axis milling machine, Design No. 418378-001 (IN Patent)</li>
-            </ul>
-        </section>
-
-        <section id="teaching">
-            <h1 class="section-title">Teaching Experience</h1>
-            
-            <div class="item">
-                <div class="item-title">Indian Institute of Technology, Bhubaneswar</div>
-                <div class="item-subtitle">Teaching & Lab Responsibilities</div>
-                <div class="item-desc"> Industrial Vibration and Measurement (PG), Fluid Dynamics Lab (UG), Introduction to manufacturing process (UG) and Intro to Research and Entrepreneurship (PhD).</div>
-            </div>
-
-            <div class="item">
-                <div class="item-title">Parala Maharaja Engineering College, Berhampur</div>
-                <div class="item-subtitle">Assistant Professor (Contractual) | Feb 2024 - May 2024</div>
-                <div class="item-desc">Design of Machine Components (UG), Smart and Composite Materials (UG), Engineering drawing Lab (UG), Machine drawing Lab (UG) and Experimental Stress Analysis (PG).</div>
-            </div>
-
-            <div class="item">
-                <div class="item-title">IIEST, Shibpur</div>
-                <div class="item-subtitle">Teaching & Lab Assistant</div>
-                <div class="item-desc">Basics of Machine Design Sessional (UG), Numerical Methods in Engineering Lab (UG) and Theory of Mechanical Vibration.</div>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h1 class="section-title">Skills & Interests</h1>
-
-            <div class="grid-2">
-                <div>
-                    <h3>Technical Skills</h3>
-                    <p><strong>Software:</strong> Matlab, Maple, Python, Julia, Oscill8, AUTOCAD, HTML, LABVIEW, Simulink.</p>
-                    <p><strong>Hardware:</strong> NI DAQ, Vibration Shaker, Amplifier, Signal Generator, Laser displacement sensor, Accelerometers.</p>
-                    <p><strong>Graphics:</strong> Origin Pro, Grapher, Matplotlib, Scimago Graphica, Inkscape.</p>
-                </div>
-                <div>
-                    <h3>Languages & Interests</h3>
-                    <p><strong>Languages:</strong> Odia (Native), Hindi, English</p>
-                    <p><strong>Interests:</strong> Sports, Photography, Dancing, Cooking, and Reading (particularly enjoying Odia literature, poetry, and translated works).</p>
-                </div>
-            </div>
-        </section>
-            <section id="links">
-            <h1 class="section-title">Important Links</h1>
-            <p>Connect with me or explore my full research profile on the following platforms:</p>
-            
-            <div class="links-container">
-                <a href="https://scholar.google.com/citations?user=N3Nd62QAAAAJ&hl=en" class="profile-link" target="_blank">Google Scholar</a>
-                <a href="https://www.researchgate.net/profile/Pradyumna-Sahoo-2?ev=hdr_xprf" class="profile-link" target="_blank">ResearchGate</a>
-                <a href="https://orcid.org/my-orcid?orcid=0000-0002-8703-5972" class="profile-link" target="_blank">ORCID</a>
-                <a href="https://github.com/PDiiest" class="profile-link" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/dr-pradyumna-kumar-sahoo-ph-d-275216146/?skipRedirect=true" class="profile-link" target="_blank">LinkedIn</a>
-            </div>
-        </section>
-            <section id="visitor-stats" style="text-align: center; background: transparent; box-shadow: none; padding-top: 0;">
-            <h3 style="font-family: 'Montserrat', sans-serif; color: var(--sidebar-bg); margin-bottom: 20px;">Global Reach</h3>
-            <script type='text/javascript' id='mapmyvisitors' src='https://mapmyvisitors.com/map.js?cl=080808&w=a&t=tt&d=NGBmCAmPxqNktUgrsQnH18HvCje7PCX3gYUYjyhAHyg&co=ffffff&ct=808080&cmo=3acc3a&cmn=ff5353'></script>
-            </section>
-            <footer style="text-align: center; padding: 40px 20px 20px 20px; margin-top: 60px; border-top: 1px solid #eaeaea; color: var(--text-muted); font-size: 0.9em;">
-            <p style="margin: 0;">&copy; 2026 Dr. Pradyumna Kumar Sahoo. All rights reserved.</p>
-            </footer>
+<!-- ================= ABOUT ================= -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-user"/></svg></div>
+      <div><h2>About</h2><p>Researcher · Educator · Experimentalist</p></div>
     </div>
 
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lead">I am a <b>MOMENTUM Marie Skłodowska-Curie Actions (MSCA) Postdoctoral Researcher</b> at the Department of Applied Mechanics, Budapest University of Technology and Economics (BME), Hungary. I work on nonlinear dynamics, vibrational control and fluid–structure interaction.</p>
+        <p>I build theoretical and numerical models and test them on the lab bench, with shakers, laser sensors and data acquisition. My PhD at IIEST Shibpur studied how <em>non-resonant high-frequency excitation</em> can stabilise or reshape the dynamics of mechanical systems. I then worked on energy harvesting from fluid–structure interaction at IIT Bhubaneswar. I have also taught design and vibration courses at undergraduate and postgraduate level, including as an Assistant Professor.</p>
+        <div class="focus">
+          <svg><use href="#i-target"/></svg>
+          <div><b>Current focus:</b> control-based continuation (CBC), which tracks stable and unstable solution branches directly in experiments, combined with embedded local system identification.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>7</b><span>Journal articles</span></div>
+          <div class="stat"><b>1</b><span>Design patent</span></div>
+          <div class="stat"><b>€215k</b><span>MSCA funding</span></div>
+          <div class="stat"><b>4</b><span>Institutions taught at</span></div>
+        </div>
+      </div>
+
+      <div class="card news reveal">
+        <h3><svg><use href="#i-bell"/></svg> Latest News</h3>
+        <ul>
+          <li><div class="d">Feb 2026</div><p>Joined <b>BME Budapest</b> as a MOMENTUM MSCA Postdoctoral Fellow (€215,400 project funding).</p></li>
+          <li><div class="d">2025</div><p>Paper on fluid-sloshing augmented energy harvesting published in <em>Sensors and Actuators A: Physical</em>.</p></li>
+          <li><div class="d">Jul 2024</div><p>Indian design patent granted: Portable 5-Axis Milling Machine (No. 418378-001).</p></li>
+          <li><div class="d">Jun 2024</div><p>Started as Institute Post-Doctoral Fellow at <b>IIT Bhubaneswar</b>.</p></li>
+          <li><div class="d">2024</div><p>Review on non-resonant high-frequency excitation published in <em>Nonlinear Dynamics</em>.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="block alt" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-wave"/></svg></div>
+      <div><h2>Research</h2><p>Interests, current project and experience</p></div>
+    </div>
+
+    <div class="banner reveal">
+      <canvas data-art="flow"></canvas>
+      <div class="cap"><div class="k">Research vision</div><h3>Understanding and controlling instabilities in vibrating structures and flows</h3></div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card topic reveal"><div class="ti"><svg><use href="#i-chaos"/></svg></div><h3>Nonlinear Dynamics & Bifurcations</h3><p>Resonance, routes to chaos, and how branches of periodic solutions can be traced in theory and in experiments.</p></div>
+      <div class="card topic reveal"><div class="ti"><svg><use href="#i-sliders"/></svg></div><h3>Vibrational Control</h3><p>Using non-resonant high-frequency excitation (dither) to suppress parametric, galloping and friction-induced instabilities.</p></div>
+      <div class="card topic reveal"><div class="ti"><svg><use href="#i-drop"/></svg></div><h3>Fluid–Structure Interaction</h3><p>Vortex-induced vibration, galloping and sloshing, and using them for broadband piezoelectric energy harvesting.</p></div>
+      <div class="card topic reveal"><div class="ti"><svg><use href="#i-disc"/></svg></div><h3>Non-smooth & Friction Systems</h3><p>Impact and friction-induced vibration, Stribeck and mode-coupling instabilities, and Lyapunov-type exponent analysis.</p></div>
+    </div>
+
+    <div class="card feature reveal">
+      <div class="ft">
+        <span class="pill">Current Project · MSCA</span>
+        <h3>Hybrid Framework for Control-Based Continuation with Embedded Local System Identification</h3>
+        <p>I am developing a real-time, data-driven method to track and analyse complex bifurcations in experiments, without needing a complete model beforehand.</p>
+        <div class="fund">
+          <div><b>€215,400</b><span>Project funding</span></div>
+          <div><b>EU MSCA COFUND</b><span>with Hungarian Academy of Sciences (MTA)</span></div>
+        </div>
+      </div>
+      <div class="fa"><canvas data-art="bifurcation"></canvas></div>
+    </div>
+
+    <h3 class="reveal" style="font-size:1.35rem;margin-bottom:8px">Research Experience</h3>
+    <div class="card timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">Feb 2026 – Present<small>Budapest, Hungary</small></div>
+        <div class="tl-body">
+          <h4>MOMENTUM MSCA Postdoctoral Fellow</h4>
+          <div class="inst"><img src="BEM_logo.png" alt="BME logo">Budapest University of Technology and Economics</div>
+          <p>Control-based continuation with embedded local system identification: real-time experimental tracking of bifurcations.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jun 2024 – Jan 2026<small>Bhubaneswar, India</small></div>
+        <div class="tl-body">
+          <h4>Institute Post-Doctoral Fellow</h4>
+          <div class="inst"><img src="IIT_Bhubaneswar_Logo.png" alt="IIT Bhubaneswar logo">Indian Institute of Technology Bhubaneswar</div>
+          <p><b>Energy harvesting from fluid–structure interaction.</b> Widened the energy-harvesting bandwidth experimentally using fluid-sloshing-augmented dynamics. Studied vortex-induced vibration of a cylinder under internal resonance numerically.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Aug 2023 – Nov 2023<small>New Delhi, India</small></div>
+        <div class="tl-body">
+          <h4>Research Associate</h4>
+          <div class="inst"><img src="iit_delhi.png" alt="IIT Delhi logo">Indian Institute of Technology Delhi</div>
+          <p>Studied friction-induced vibration in automotive disc brakes with a two-degree-of-freedom beam model. Contributed to a new 4-for-1 twisting machine for yarn production.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May 2023 – Jul 2023<small>Hyderabad, India</small></div>
+        <div class="tl-body">
+          <h4>Research Associate</h4>
+          <div class="inst"><img src="iit_hyd.png" alt="IIT Hyderabad logo">Indian Institute of Technology Hyderabad</div>
+          <p>Studied non-smooth problems with the Galerkin–Ivanov transformation and Lyapunov-type exponent analysis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-image"/></svg></div>
+      <div><h2>Research Gallery</h2><p>Experimental setups, simulations and observed phenomena</p></div>
+    </div>
+
+    <div class="gallery">
+      <div class="g-card reveal">
+        <div class="g-media"><span class="g-tag">Experiment</span>
+          <video controls preload="metadata" playsinline><source src="sloshing_vid.mp4" type="video/mp4"></video>
+        </div>
+        <div class="g-body"><h3>Energy Harvesting via Sloshing</h3><p>Fluid sloshing widens the energy-harvesting bandwidth of a parametrically excited piezoelectric cantilever beam.</p></div>
+      </div>
+
+      <div class="g-card reveal">
+        <div class="g-media"><span class="g-tag">Experiment</span>
+          <video controls preload="metadata" playsinline><source src="Mvi%201341%202.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+        </div>
+        <div class="g-body"><h3>Suppressing Parametric Instability with Dither</h3><p>A 6 V, 60 Hz high-frequency excitation suppresses the principal parametric resonance at 14.88 Hz.</p></div>
+      </div>
+
+      <div class="g-card reveal">
+        <div class="g-media"><span class="g-tag">Simulation</span>
+          <video controls preload="metadata" playsinline><source src="Impact%20of%20beam%20with%20elliptical%20obstacle.mp4" type="video/mp4"></video>
+        </div>
+        <div class="g-body"><h3>Impact of a String on an Elliptical Obstacle</h3><p>Simulation of a discontinuous (non-smooth) impacting system.</p></div>
+      </div>
+
+      <div class="g-card reveal">
+        <div class="g-media"><span class="g-tag">Numerics</span>
+          <img src="Route%20to%20chaos%20in%20VIV.png" alt="Chaotic attractor in vortex-induced vibration">
+        </div>
+        <div class="g-body"><h3>Ruelle–Takens–Newhouse Route to Chaos</h3><p>Chaotic attractor in the vortex-induced vibration of a cantilever beam under forced excitation.</p></div>
+      </div>
+
+      <div class="g-card reveal">
+        <!-- Replace this illustration with your own image: <img src="disc_brake.png" alt="..."> -->
+        <div class="g-media"><span class="g-tag">Model</span><canvas data-art="limitcycle"></canvas></div>
+        <div class="g-body"><h3>Friction-Induced Vibration</h3><p>A two-degree-of-freedom beam model of automotive disc brakes with parametric base excitation, showing Stribeck and mode-coupling instabilities.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="block alt" id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-book"/></svg></div>
+      <div><h2>Publications & Talks</h2><p>Journal articles, conference papers, invited talks and patents</p></div>
+    </div>
+
+    <div class="banner reveal">
+      <canvas data-art="logistic"></canvas>
+      <div class="cap"><div class="k">Scholarly output</div><h3>From theory to experiment: published research on nonlinear vibration</h3></div>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab on" data-f="all">All</button>
+      <button class="tab" data-f="journal"><svg><use href="#i-file"/></svg>Journals <span class="n">7</span></button>
+      <button class="tab" data-f="conference"><svg><use href="#i-users"/></svg>Conferences</button>
+      <button class="tab" data-f="talks"><svg><use href="#i-mic"/></svg>Invited Talks</button>
+      <button class="tab" data-f="patents"><svg><use href="#i-badge"/></svg>Patents <span class="n">1</span></button>
+    </div>
+
+    <!-- Journal articles -->
+    <div class="pub-group" data-g="journal">
+      <h3><svg><use href="#i-file"/></svg>Journal Articles</h3>
+      <div class="pub"><div class="yr">2025</div><div>
+        <div class="t">Fluid sloshing augmented parametric excitation for enhanced piezoelectric vibration energy harvesting</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Roychowdhury, V. Arumuru</div>
+        <div class="v">Sensors and Actuators A: Physical</div>
+        <div class="meta"><span class="chip hot">IF 4.9</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Fluid+sloshing+augmented+parametric+excitation+for+enhanced+piezoelectric+vibration+energy+harvesting">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2024</div><div>
+        <div class="t">Effects and applications of non-resonant high-frequency excitation on nonlinear systems: a literature review</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">Nonlinear Dynamics</div>
+        <div class="meta"><span class="chip hot">IF 6.0</span><span class="chip">Review</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Effects+and+applications+of+non-resonant+high-frequency+excitation+on+nonlinear+systems+a+literature+review">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2023</div><div>
+        <div class="t">Vibrational control and resonance of a nonlinear tilted cantilever beam under multi-harmonic low and high-frequency excitations</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">Communications in Nonlinear Science and Numerical Simulation</div>
+        <div class="meta"><span class="chip hot">IF 3.8</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Vibrational+control+and+resonance+of+a+nonlinear+tilted+cantilever+beam+under+multi-harmonic+low+and+high-frequency+excitations">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2023</div><div>
+        <div class="t">Nonlinear dynamics and control of galloping vibration under unsteady wind flow by high-frequency excitation</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">Communications in Nonlinear Science and Numerical Simulation</div>
+        <div class="meta"><span class="chip hot">IF 3.8</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Nonlinear+dynamics+and+control+of+galloping+vibration+under+unsteady+wind+flow+by+high-frequency+excitation">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2021</div><div>
+        <div class="t">Nonlinear dynamics of vortex-induced vibration of a nonlinear beam under high-frequency excitation</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">International Journal of Non-Linear Mechanics</div>
+        <div class="meta"><span class="chip hot">IF 3.2</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Nonlinear+dynamics+of+vortex-induced+vibration+of+a+nonlinear+beam+under+high-frequency+excitation">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2021</div><div>
+        <div class="t">High-frequency vibrational control of principal parametric resonance of a nonlinear cantilever beam: Theory and experiment</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">Journal of Sound and Vibration</div>
+        <div class="meta"><span class="chip hot">IF 4.9</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=High-frequency+vibrational+control+of+principal+parametric+resonance+of+a+nonlinear+cantilever+beam+Theory+and+experiment">Find on Scholar ↗</a></div>
+      </div></div>
+      <div class="pub"><div class="yr">2020</div><div>
+        <div class="t">Effect of high-frequency excitation on friction induced vibration caused by the combined action of velocity-weakening and mode-coupling</div>
+        <div class="a"><b>P. K. Sahoo</b>, S. Chatterjee</div>
+        <div class="v">Journal of Vibration and Control</div>
+        <div class="meta"><span class="chip hot">IF 2.5</span><a class="chip" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=Effect+of+high-frequency+excitation+on+friction+induced+vibration+caused+by+the+combined+action+of+velocity-weakening+and+mode-coupling">Find on Scholar ↗</a></div>
+      </div></div>
+    </div>
+
+    <!-- Conference papers — REPLACE the placeholder entries below with your own -->
+    <div class="pub-group" data-g="conference">
+      <h3><svg><use href="#i-users"/></svg>Conference Papers & Presentations</h3>
+      <!-- TEMPLATE: copy this block for each conference -->
+      <div class="pub todo"><div class="yr">Year</div><div>
+        <div class="t">[Title of your conference paper / presentation]</div>
+        <div class="a"><b>P. K. Sahoo</b>, [Co-authors]</div>
+        <div class="v">[Conference name], [City, Country], [Dates]</div>
+        <div class="meta"><span class="chip">Oral</span><span class="chip">Proceedings</span></div>
+      </div></div>
+      <div class="pub todo"><div class="yr">Year</div><div>
+        <div class="t">[Title of your conference paper / presentation]</div>
+        <div class="a"><b>P. K. Sahoo</b>, [Co-authors]</div>
+        <div class="v">[Conference name], [City, Country], [Dates]</div>
+        <div class="meta"><span class="chip">Poster</span></div>
+      </div></div>
+    </div>
+
+    <!-- Invited talks — REPLACE the placeholder entries below with your own -->
+    <div class="pub-group" data-g="talks">
+      <h3><svg><use href="#i-mic"/></svg>Invited Talks & Seminars</h3>
+      <!-- TEMPLATE: copy this block for each talk -->
+      <div class="pub todo"><div class="yr">Year</div><div>
+        <div class="t">[Title of talk]</div>
+        <div class="v">[Host institution / event], [City, Country]</div>
+        <div class="meta"><span class="chip">Invited talk</span></div>
+      </div></div>
+      <div class="pub todo"><div class="yr">Year</div><div>
+        <div class="t">[Title of seminar / workshop lecture]</div>
+        <div class="v">[Host institution / event], [City, Country]</div>
+        <div class="meta"><span class="chip">Seminar</span></div>
+      </div></div>
+    </div>
+
+    <!-- Patents -->
+    <div class="pub-group" data-g="patents">
+      <h3><svg><use href="#i-badge"/></svg>Patents</h3>
+      <div class="pub"><div class="yr">2024</div><div>
+        <div class="t">Portable 5-Axis Milling Machine</div>
+        <div class="v">Indian Design Patent No. 418378-001 · granted 12 July 2024</div>
+        <div class="meta"><span class="chip hot">IN Design Patent</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING ================= -->
+<section class="block" id="teaching">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-board"/></svg></div>
+      <div><h2>Teaching</h2><p>Courses and laboratories taught at UG, PG and PhD level</p></div>
+    </div>
+
+    <div class="banner reveal">
+      <canvas data-art="waves"></canvas>
+      <div class="cap"><div class="k">In the classroom</div><h3>Teaching mechanics through theory, simulation and hands-on labs</h3></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card t-card reveal">
+        <h3>Parala Maharaja Engineering College</h3>
+        <div class="r">Assistant Professor (Contractual) · Feb 2024 – May 2024</div>
+        <div class="course-list">
+          <span>Design of Machine Components<i>UG</i></span>
+          <span>Smart & Composite Materials<i>UG</i></span>
+          <span>Engineering Drawing Lab<i>UG</i></span>
+          <span>Machine Drawing Lab<i>UG</i></span>
+          <span>Experimental Stress Analysis<i>PG</i></span>
+        </div>
+      </div>
+      <div class="card t-card reveal">
+        <h3>IIT Bhubaneswar</h3>
+        <div class="r">Teaching & lab responsibilities · 2024 – 2026</div>
+        <div class="course-list">
+          <span>Industrial Vibration & Measurement<i>PG</i></span>
+          <span>Fluid Dynamics Lab<i>UG</i></span>
+          <span>Intro to Manufacturing Processes<i>UG</i></span>
+          <span>Intro to Research & Entrepreneurship<i>PhD</i></span>
+        </div>
+      </div>
+      <div class="card t-card reveal">
+        <h3>IIEST Shibpur</h3>
+        <div class="r">Teaching & Lab Assistant · 2017 – 2023</div>
+        <div class="course-list">
+          <span>Basics of Machine Design Sessional<i>UG</i></span>
+          <span>Numerical Methods in Engineering Lab<i>UG</i></span>
+          <span>Theory of Mechanical Vibration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card philo reveal">
+      <svg><use href="#i-bulb"/></svg>
+      <div>
+        <h3>Teaching interests</h3>
+        <p>Mechanical vibrations, nonlinear dynamics, machine design, numerical methods and experimental mechanics. I like linking classroom theory to real experiments and simulations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="block alt" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-cap"/></svg></div>
+      <div><h2>Education</h2><p>Academic qualifications</p></div>
+    </div>
+
+    <div class="banner reveal">
+      <canvas data-art="lissajous"></canvas>
+      <div class="cap"><div class="k">Academic path</div><h3>Mechanical Engineering: from B.Tech to PhD</h3></div>
+    </div>
+
+    <div class="edu">
+      <div class="card reveal">
+        <span class="lvl">PhD</span>
+        <h3>Mechanical Engineering</h3>
+        <div class="yrs">2017 – 2023</div>
+        <div class="inst"><img src="iiest_logo.png" alt="IIEST logo">IIEST Shibpur</div>
+        <p><b>Thesis:</b> <em>Nonlinear Dynamics and Control of Mechanical Systems by Non-Resonant High Frequency Excitation</em></p>
+        <p><b>Advisor:</b> Dr. Shyamal Chatterjee</p>
+      </div>
+      <div class="card reveal">
+        <span class="lvl">M.Tech</span>
+        <h3>Mechanical Engineering (Machine Design)</h3>
+        <div class="yrs">2015 – 2017</div>
+        <div class="inst"><img src="iiest_logo.png" alt="IIEST logo">IIEST Shibpur</div>
+        <p><b>Thesis:</b> <em>Effect of High-Frequency Excitation on Modified Rayleigh Oscillator</em></p>
+        <p><b>Score:</b> 80%</p>
+      </div>
+      <div class="card reveal">
+        <span class="lvl">B.Tech</span>
+        <h3>Mechanical Engineering</h3>
+        <div class="yrs">2010 – 2014</div>
+        <div class="inst"><img src="pmec_logo.png" alt="PMEC logo">Parala Maharaja Engineering College, Berhampur</div>
+        <p><b>Project:</b> <em>Design of a Desiccant Dehumidifier</em></p>
+        <p><b>CGPA:</b> 8.49 / 10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-tool"/></svg></div>
+      <div><h2>Skills & Interests</h2><p>Tools I work with and what I enjoy</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card skill-group reveal">
+        <h3><svg><use href="#i-file"/></svg>Software & Computation</h3>
+        <div class="tags"><span>MATLAB</span><span>Simulink</span><span>Python</span><span>Julia</span><span>Maple</span><span>Oscill8</span><span>LabVIEW</span><span>AutoCAD</span><span>HTML</span></div>
+        <h3 style="margin-top:22px"><svg><use href="#i-image"/></svg>Graphics & Visualisation</h3>
+        <div class="tags"><span>Origin Pro</span><span>Grapher</span><span>Matplotlib</span><span>Scimago Graphica</span><span>Inkscape</span></div>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><svg><use href="#i-wave"/></svg>Experimental Hardware</h3>
+        <div class="tags"><span>NI DAQ</span><span>Vibration shaker</span><span>Power amplifier</span><span>Signal generator</span><span>Laser displacement sensor</span><span>Accelerometers</span></div>
+        <h3 style="margin-top:22px"><svg><use href="#i-globe"/></svg>Languages</h3>
+        <div class="tags"><span>Odia (native)</span><span>Hindi</span><span>English</span></div>
+        <h3 style="margin-top:22px"><svg><use href="#i-heart"/></svg>Beyond Research</h3>
+        <div class="tags"><span>Sports</span><span>Photography</span><span>Dancing</span><span>Cooking</span><span>Reading: Odia literature, poetry & translated works</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block alt" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-mail"/></svg></div>
+      <div><h2>Contact</h2><p>Get in touch or find my work online</p></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card c-item reveal"><div class="ci"><svg><use href="#i-mail"/></svg></div>
+        <div><h4>Email</h4><p><a href="mailto:pksahoo@mm.bme.hu">pksahoo@mm.bme.hu</a><br><a href="mailto:pradyumna1993@yahoo.com">pradyumna1993@yahoo.com</a></p></div></div>
+      <div class="card c-item reveal"><div class="ci"><svg><use href="#i-phone"/></svg></div>
+        <div><h4>Phone</h4><p><a href="tel:+36305639849">+36 30 563 9849</a> (HU)<br><a href="tel:+918240363609">+91 82403 63609</a> (IN)</p></div></div>
+      <div class="card c-item reveal"><div class="ci"><svg><use href="#i-pin"/></svg></div>
+        <div><h4>Office</h4><p>Dept. of Applied Mechanics, BME<br>Műegyetem rkp. 5, 1111 Budapest, Hungary</p></div></div>
+    </div>
+
+    <div class="profiles reveal">
+      <a href="https://scholar.google.com/citations?user=N3Nd62QAAAAJ&hl=en" target="_blank" rel="noopener"><span class="badge" style="background:#4285F4">GS</span>Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Pradyumna-Sahoo-2" target="_blank" rel="noopener"><span class="badge" style="background:#00CCBB">RG</span>ResearchGate</a>
+      <a href="https://orcid.org/0000-0002-8703-5972" target="_blank" rel="noopener"><span class="badge" style="background:#A6CE39">iD</span>ORCID</a>
+      <a href="https://github.com/PDiiest" target="_blank" rel="noopener"><span class="badge" style="background:#24292f">GH</span>GitHub</a>
+      <a href="https://www.linkedin.com/in/dr-pradyumna-kumar-sahoo-ph-d-275216146/" target="_blank" rel="noopener"><span class="badge" style="background:#0A66C2">in</span>LinkedIn</a>
+    </div>
+
+    <div class="card collab reveal">
+      <div>
+        <h3>Open to collaboration</h3>
+        <p>I welcome research collaborations, invited talks and enquiries from motivated students interested in nonlinear dynamics, vibration control or experimental mechanics.</p>
+      </div>
+      <a href="mailto:pksahoo@mm.bme.hu" class="btn btn-primary">Send an email <svg><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="visitors">
+      <h4>Global Reach</h4>
+      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&w=a&t=tt&d=NGBmCAmPxqNktUgrsQnH18HvCje7PCX3gYUYjyhAHyg&co=ffffff&ct=808080&cmo=3acc3a&cmn=ff5353"></script>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Dr. Pradyumna Kumar Sahoo. All rights reserved.</span>
+    <span><a href="#home">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- top bar shadow + scroll-spy ---- */
+  const bar = document.getElementById('topbar');
+  const links = [...document.querySelectorAll('.iconnav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    bar.classList.toggle('scrolled', window.scrollY > 10);
+    let cur = 0;
+    secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a,i)=>a.classList.toggle('active', i===cur));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---- reveal on scroll ---- */
+  if ('IntersectionObserver' in window && !reduce){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+  /* ---- publication filter ---- */
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('on')); t.classList.add('on');
+    const f = t.dataset.f;
+    document.querySelectorAll('.pub-group').forEach(g=>g.style.display = (f==='all'||g.dataset.g===f)?'':'none');
+  }));
+
+  /* ---- canvas helpers ---- */
+  function fit(c){
+    const r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio||1, 2);
+    c.width = Math.max(1, r.width*d); c.height = Math.max(1, r.height*d);
+    const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return [x, r.width, r.height];
+  }
+
+  /* ---- section artwork (nonlinear-dynamics themed) ---- */
+  const ART = {
+    // potential flow past a cylinder (fluid–structure interaction)
+    flow(c){
+      const [x,W,H] = fit(c); const R = H*0.16, cx = W*0.68, cy = H*0.5;
+      for(let k=-14;k<=14;k++){
+        const y0 = k*H/26; if(Math.abs(y0)<1) continue;
+        x.beginPath(); let first=true;
+        for(let px=0; px<=W; px+=3){
+          const X = px-cx; let Y = y0;
+          for(let it=0; it<30; it++){ const r2 = X*X+Y*Y; Y = y0 + R*R*Y/Math.max(r2,R*R*1.0001); }
+          const py = cy+Y; first ? x.moveTo(px,py) : x.lineTo(px,py); first=false;
+        }
+        const a = 0.15 + 0.5*(1-Math.abs(k)/14);
+        x.strokeStyle = `rgba(160,210,230,${a})`; x.lineWidth = 1.2; x.stroke();
+      }
+      // vortex street behind cylinder
+      for(let i=0;i<6;i++){
+        const vx = cx + R*1.8 + i*R*1.6, vy = cy + (i%2?1:-1)*R*0.7;
+        for(let r=4;r<R*0.7;r+=5){ x.beginPath(); x.arc(vx,vy,r,0,Math.PI*1.6*(i%2?1:-1)+Math.PI*2*(i%2?0:1)); x.strokeStyle=`rgba(255,140,100,${0.45 - r/(R*2)})`; x.stroke(); }
+      }
+      x.beginPath(); x.arc(cx,cy,R,0,Math.PI*2); x.fillStyle='#ff6e40'; x.fill();
+    },
+    // logistic-map bifurcation diagram
+    logistic(c){
+      const [x,W,H] = fit(c); x.fillStyle='rgba(180,220,240,.55)';
+      for(let px=0; px<W; px+=1){
+        const r = 2.8 + 1.2*px/W; let v = 0.5;
+        for(let i=0;i<200;i++) v = r*v*(1-v);
+        for(let i=0;i<70;i++){ v = r*v*(1-v); x.fillRect(px, H*0.08 + (1-v)*H*0.84, 1, 1); }
+      }
+    },
+    // Duffing-like amplitude–frequency curve with stable/unstable branches
+    bifurcation(c){
+      const [x,W,H] = fit(c); const bg = x.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#0f2a3d'); bg.addColorStop(1,'#1e4e6b'); x.fillStyle=bg; x.fillRect(0,0,W,H);
+      x.strokeStyle='rgba(255,255,255,.12)'; x.lineWidth=1;
+      for(let i=1;i<6;i++){ x.beginPath(); x.moveTo(0,H*i/6); x.lineTo(W,H*i/6); x.stroke(); }
+      // backbone-curve response: solve for amplitude a given omega (hardening Duffing)
+      const pts=[]; const F=0.12, z=0.03, b=0.4;
+      for(let a=0.02; a<1.6; a+=0.004){
+        const w0 = Math.sqrt(1+0.75*b*a*a);
+        const s = (F/a)**2 - (2*z*w0)**2; if(s<0) continue;
+        const d = Math.sqrt(s);
+        pts.push([w0*w0 - d, a, 0], [w0*w0 + d, a, 1]);
+      }
+      const map = (w,a)=>[ (Math.sqrt(Math.max(w,0))-0.6)/(1.1)*W, H - 20 - a/1.6*(H-40) ];
+      const lo = pts.filter(p=>p[2]===0), hi = pts.filter(p=>p[2]===1);
+      function draw(arr,col,dash){ x.beginPath(); arr.forEach((p,i)=>{const [X,Y]=map(p[0],p[1]); i?x.lineTo(X,Y):x.moveTo(X,Y);}); x.setLineDash(dash); x.strokeStyle=col; x.lineWidth=2.5; x.stroke(); x.setLineDash([]); }
+      // split upper branch into stable (large a) and unstable (middle) visually
+      const amax = Math.max(...hi.map(p=>p[1]));
+      draw(lo,'#9fd8e8',[]);
+      draw(hi.filter(p=>p[1]> amax*0.55),'#ff6e40',[]);
+      draw(hi.filter(p=>p[1]<=amax*0.55),'#ffd0bf',[6,6]);
+      x.fillStyle='rgba(255,255,255,.6)'; x.font='12px Plus Jakarta Sans, sans-serif';
+      x.fillText('frequency →', W-90, H-8); x.save(); x.translate(12,70); x.rotate(-Math.PI/2); x.fillText('amplitude →',0,0); x.restore();
+    },
+    // beating / modulated waves
+    waves(c){
+      const [x,W,H] = fit(c);
+      for(let k=0;k<9;k++){
+        x.beginPath();
+        for(let px=0; px<=W; px+=2){
+          const t = px/W*Math.PI*2;
+          const y = H/2 + Math.sin(t*(6+k*.6))*Math.sin(t*0.9+k*.3)*H*(0.12+k*0.03);
+          px?x.lineTo(px,y):x.moveTo(px,y);
+        }
+        x.strokeStyle = k===8 ? 'rgba(255,110,64,.9)' : `rgba(160,210,230,${0.1+k*0.05})`; x.lineWidth = k===8?2:1.2; x.stroke();
+      }
+    },
+    // Lissajous figures
+    lissajous(c){
+      const [x,W,H] = fit(c);
+      const set = [[3,2],[5,4],[3,4],[5,6]];
+      set.forEach(([a,b],i)=>{
+        const cx = W*(0.42+i*0.16), cy=H/2, R=H*0.36;
+        x.beginPath();
+        for(let t=0;t<=Math.PI*2+0.01;t+=0.01){ const X=cx+R*Math.sin(a*t+Math.PI/4), Y=cy+R*Math.sin(b*t); t?x.lineTo(X,Y):x.moveTo(X,Y); }
+        x.strokeStyle = i===1?'rgba(255,110,64,.85)':'rgba(160,210,230,.45)'; x.lineWidth=1.4; x.stroke();
+      });
+    },
+    // van der Pol phase portrait → limit cycle (friction-induced self-excitation)
+    limitcycle(c){
+      const [x,W,H] = fit(c); const bg = x.createRadialGradient(W/2,H/2,10,W/2,H/2,W*0.7); bg.addColorStop(0,'#1e4e6b'); bg.addColorStop(1,'#0b1f2e'); x.fillStyle=bg; x.fillRect(0,0,W,H);
+      const mu=1.0, s=Math.min(W,H)/7.2, cx=W/2, cy=H/2;
+      const starts=[[0.1,0],[3.8,2.5],[-3.8,-2.5],[0.5,3],[-0.5,-3],[3.5,-3],[-3.5,3]];
+      starts.forEach((p,i)=>{
+        let [u,v]=p; x.beginPath(); x.moveTo(cx+u*s,cy-v*s*0.8);
+        for(let n=0;n<2200;n++){ const dt=0.006; const du=v, dv=mu*(1-u*u)*v-u; u+=du*dt; v+=dv*dt; x.lineTo(cx+u*s,cy-v*s*0.8); }
+        x.strokeStyle = i===0?'#ff6e40':'rgba(160,210,230,.55)'; x.lineWidth = i===0?2:1.1; x.stroke();
+      });
+    }
+  };
+  const arts = [...document.querySelectorAll('canvas[data-art]')];
+  const drawAll = ()=>arts.forEach(c=>{ try{ ART[c.dataset.art](c); }catch(e){} });
+  drawAll();
+  let rt; window.addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{drawAll(); heroResize();},150);});
+
+  /* ---- hero: chaotic forced Duffing oscillator, drawn live ---- */
+  const hc = document.getElementById('heroArt'); let hx, HW, HH;
+  function heroResize(){ [hx,HW,HH] = fit(hc); hx.fillStyle='rgba(0,0,0,0)'; }
+  heroResize();
+  let X=0.5, V=0, T=0; const d=0.3, g=0.5, w=1.2, dt=0.01;
+  function f(x,v,t){ return [v, -d*v + x - x*x*x + g*Math.cos(w*t)]; }
+  function step(){
+    const [k1x,k1v]=f(X,V,T), [k2x,k2v]=f(X+dt/2*k1x,V+dt/2*k1v,T+dt/2),
+          [k3x,k3v]=f(X+dt/2*k2x,V+dt/2*k2v,T+dt/2), [k4x,k4v]=f(X+dt*k3x,V+dt*k3v,T+dt);
+    X+=dt/6*(k1x+2*k2x+2*k3x+k4x); V+=dt/6*(k1v+2*k2v+2*k3v+k4v); T+=dt;
+  }
+  function map(){ const cx = HW>760?HW*0.72:HW*0.5, s = Math.min(HW*0.16, HH*0.22); return [cx + X*s, HH*0.5 - V*s*0.9]; }
+  function frame(n){
+    hx.fillStyle='rgba(11,31,46,0.012)'; hx.fillRect(0,0,HW,HH);
+    hx.lineWidth=1;
+    for(let i=0;i<n;i++){
+      const [a,b]=map(); step(); const [c2,d2]=map();
+      hx.strokeStyle = `hsla(${190 + 30*Math.sin(T*0.05)}, 70%, 70%, .35)`;
+      hx.beginPath(); hx.moveTo(a,b); hx.lineTo(c2,d2); hx.stroke();
+    }
+  }
+  if(reduce){ for(let i=0;i<300;i++) frame(60); }
+  else { (function loop(){ frame(40); requestAnimationFrame(loop); })(); }
+})();
+</script>
 </body>
 </html>
