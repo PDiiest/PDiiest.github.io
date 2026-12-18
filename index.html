@@ -118,7 +118,14 @@ section.block.alt{background:#fff}
 .stat span{font-size:.8rem;color:var(--muted);font-weight:500}
 .news h3{font-size:1.2rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .news h3 svg{width:20px;height:20px;color:var(--accent)}
-.news ul{list-style:none;margin:0;padding:0}
+.news-viewport{position:relative;height:340px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 40px),transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 28px,#000 calc(100% - 40px),transparent 100%)}
+.news-track{animation:newsUp var(--news-dur,22s) linear infinite;padding-top:10px}
+.news-viewport:hover .news-track,.news-viewport:focus-within .news-track{animation-play-state:paused}
+@keyframes newsUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.news-hint{font-size:.74rem;color:var(--muted);margin-top:10px;text-align:right}
+.news ul{list-style:none;margin:0;padding:0 0 18px}
 .news li{position:relative;padding:0 0 18px 22px;border-left:2px solid var(--line);margin-left:6px}
 .news li:last-child{padding-bottom:0}
 .news li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
@@ -380,15 +387,19 @@ footer a{color:#cfe0ec;text-decoration:none}
 
       <div class="card news reveal">
         <h3><svg><use href="#i-bell"/></svg> Latest News</h3>
-        <ul>
-          <li><div class="d">Sept 20-23, 2026</div><p>Delivered a presentation titled "Controlling chaos using high-frequency excitaion" at  5th International Nonlinear Dynamics Conference (NODYCON 2026) at Rome, Italy .</p></li>
-<li><div class="d">May 29, 2026</div><p>Delivered a seminar on "Effect of Non-resonant High-frequency excitation on nonlinear mechanical system" at MM Seminar, Dept. of Applied Mechanics, BME, BUdapest, Hugnary.</p></li>
+        <!-- Add new items at the TOP of this list; the scrolling loop is created automatically -->
+        <div class="news-viewport"><div class="news-track" id="newsTrack">
+        <ul id="newsList">
+          <li><div class="d">Sept 20-23, 2026</div><p>Delivered a presentation titled "Controlling chaos using high-frequency excitation" at the 5th International Nonlinear Dynamics Conference (NODYCON 2026) in Rome, Italy.</p></li>
+<li><div class="d">May 29, 2026</div><p>Delivered a seminar on "Effect of Non-resonant High-frequency excitation on nonlinear mechanical system" at MM Seminar, Dept. of Applied Mechanics, BME, Budapest, Hungary.</p></li>
            <li><div class="d">Feb 2026</div><p>Joined <b>BME Budapest</b> as a MOMENTUM MSCA Postdoctoral Fellow (€215,400 project funding).</p></li>
           <li><div class="d">2025</div><p>Paper on fluid-sloshing augmented energy harvesting published in <em>Sensors and Actuators A: Physical</em>.</p></li>
           <li><div class="d">Jul 2024</div><p>Indian design patent granted: Portable 5-Axis Milling Machine (No. 418378-001).</p></li>
           <li><div class="d">Jun 2024</div><p>Started as Institute Post-Doctoral Fellow at <b>IIT Bhubaneswar</b>.</p></li>
           <li><div class="d">2024</div><p>Review on non-resonant high-frequency excitation published in <em>Nonlinear Dynamics</em>.</p></li>
         </ul>
+        </div></div>
+        <div class="news-hint">Hover to pause</div>
       </div>
     </div>
   </div>
@@ -527,8 +538,8 @@ footer a{color:#cfe0ec;text-decoration:none}
     <div class="tabs reveal" role="tablist">
       <button class="tab on" data-f="all">All</button>
       <button class="tab" data-f="journal"><svg><use href="#i-file"/></svg>Journals <span class="n">7</span></button>
-      <button class="tab" data-f="conference"><svg><use href="#i-users"/></svg>Conferences</button>
-      <button class="tab" data-f="talks"><svg><use href="#i-mic"/></svg>Invited Talks</button>
+      <button class="tab" data-f="conference"><svg><use href="#i-users"/></svg>Conferences <span class="n">1</span></button>
+      <button class="tab" data-f="talks"><svg><use href="#i-mic"/></svg>Invited Talks <span class="n">1</span></button>
       <button class="tab" data-f="patents"><svg><use href="#i-badge"/></svg>Patents <span class="n">1</span></button>
     </div>
 
@@ -583,10 +594,10 @@ footer a{color:#cfe0ec;text-decoration:none}
     <div class="pub-group" data-g="conference">
       <h3><svg><use href="#i-users"/></svg>Conference Papers & Presentations</h3>
       <!-- TEMPLATE: copy this block for each conference -->
-      <div class="pub todo"><div class="yr">2026</div><div>
-        <div class="t">[Controlling Chaotic Motion by a Non-resonant High-frequency Excitation]</div>
+      <div class="pub"><div class="yr">2026</div><div>
+        <div class="t">Controlling Chaotic Motion by a Non-resonant High-frequency Excitation</div>
         <div class="a"><b>P. K. Sahoo</b>, G. Habib</div>
-        <div class="v">[NODYCON], [Rome, Italy], [20-23 September]</div>
+        <div class="v">5th International Nonlinear Dynamics Conference (NODYCON 2026), Rome, Italy, 20–23 September 2026</div>
         <div class="meta"><span class="chip">Oral</span></div>
       </div></div>
        <!--
@@ -596,14 +607,15 @@ footer a{color:#cfe0ec;text-decoration:none}
         <div class="v">[Conference name], [City, Country], [Dates]</div>
         <div class="meta"><span class="chip">Poster</span></div>
       </div></div>
-    </div> -->
+      -->
+    </div>
     <!-- Invited talks — REPLACE the placeholder entries below with your own -->
     <div class="pub-group" data-g="talks">
       <h3><svg><use href="#i-mic"/></svg>Invited Talks & Seminars</h3>
       <!-- TEMPLATE: copy this block for each talk -->
-      <div class="pub todo"><div class="yr">2026</div><div>
-        <div class="t">Effect of High-frequencye excitation on mechancial systems</div>
-        <div class="v">[Budapest Univveristy of Technology and Economics / MM Seminar], [Budapest, Hungary]</div>
+      <div class="pub"><div class="yr">2026</div><div>
+        <div class="t">Effect of High-Frequency Excitation on Mechanical Systems</div>
+        <div class="v">MM Seminar, Dept. of Applied Mechanics, Budapest University of Technology and Economics, Budapest, Hungary · 29 May 2026</div>
         <div class="meta"><span class="chip">Invited talk</span></div>
       </div></div>
        <!--
@@ -612,7 +624,8 @@ footer a{color:#cfe0ec;text-decoration:none}
         <div class="v">[Host institution / event], [City, Country]</div>
         <div class="meta"><span class="chip">Seminar</span></div>
       </div></div>
-    </div> -->
+      -->
+    </div>
 
     <!-- Patents -->
     <div class="pub-group" data-g="patents">
@@ -818,6 +831,18 @@ footer a{color:#cfe0ec;text-decoration:none}
     const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+  /* ---- news ticker: duplicate list for a seamless upward loop ---- */
+  const nList = document.getElementById('newsList'), nTrack = document.getElementById('newsTrack');
+  if (nList && nTrack){
+    if (reduce){ nTrack.style.animation='none'; nTrack.parentElement.style.overflowY='auto'; }
+    else {
+      const copy = nList.cloneNode(true); copy.removeAttribute('id'); copy.setAttribute('aria-hidden','true');
+      nTrack.appendChild(copy);
+      // speed: ~3.5 s per item (raise 3.5 to slow down, lower it to speed up)
+      nTrack.style.setProperty('--news-dur', Math.max(12, nList.children.length*3.5)+'s');
+    }
+  }
 
   /* ---- publication filter ---- */
   const tabs = document.querySelectorAll('.tab');
