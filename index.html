@@ -159,6 +159,17 @@ section.block.alt{background:#fff}
 .inst img{height:32px;width:auto;object-fit:contain}
 .tl-body p{margin:0;font-size:.95rem}
 
+/* ---------- Galloping topic ---------- */
+.gal .fa{min-height:340px}
+.gal-state{position:absolute;right:16px;top:14px;font-weight:700;font-size:.88rem;color:#9fd8e8}
+.gal-state.bad{color:#ff8a63}
+.gal-btns{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
+.gal-btns button{font:600 .82rem 'Plus Jakarta Sans',sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,31,46,.8);color:#fff;cursor:pointer}
+.gal-btns button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b1f2e}
+.gal-list{margin:16px 0 0;padding-left:20px;font-size:.95rem}
+.gal-list li{margin-bottom:6px}
+.gal-h{font-size:1.2rem;margin:0 0 16px}
+
 /* ---------- Gallery ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
 .g-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
@@ -439,6 +450,34 @@ footer a{color:#cfe0ec;text-decoration:none}
         </div>
       </div>
       <div class="fa"><canvas data-art="bifurcation"></canvas></div>
+    </div>
+
+    <!-- ===== Topic: galloping under unsteady wind ===== -->
+    <div class="card feature gal reveal" id="galloping">
+      <div class="ft">
+        <span class="pill">Research Topic · Wind-Induced Vibration</span>
+        <h3>Controlling Galloping under Unsteady Wind</h3>
+        <p>Slender structures with non-circular sections can extract energy from a crosswind and start to <b>gallop</b>: large, slow oscillations across the flow. Gusts make the problem harder, because the fluctuating part of the wind adds a parametric instability to the self-excited motion.</p>
+        <p>I study a prismatic cantilever in unsteady wind, U = Ū + u(t), and whether fast, small shaking of its base can control galloping:</p>
+        <ul class="gal-list">
+          <li><b>Longitudinal excitation</b> acts along the beam and enters as <em>parametric</em> excitation.</li>
+          <li><b>Transverse excitation</b> acts across the beam and enters as <em>direct</em> excitation.</li>
+        </ul>
+        <div class="meta"><a class="chip" target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cnsns.2022.106897">Read the paper ↗</a></div>
+      </div>
+      <div class="fa">
+        <canvas id="galArt" role="img" aria-label="Animated cantilever beam galloping in a crosswind, with optional high-frequency base excitation"></canvas>
+        <div class="gal-state" id="galState"></div>
+        <div class="gal-btns"><button id="galHfe" aria-pressed="false">HFE off</button><button id="galPlay">Pause</button></div>
+      </div>
+    </div>
+
+    <h3 class="gal-h reveal">Where galloping matters in engineering</h3>
+    <div class="grid g4" style="margin-bottom:48px">
+      <div class="card topic reveal"><h3>Traffic-Signal and Sign Arms</h3><p>Long, lightly damped cantilevers in crosswind. Repeated galloping can cause fatigue cracks at the arm-to-pole joint.</p></div>
+      <div class="card topic reveal"><h3>Towers and Bridge Pylons</h3><p>Tall prismatic cantilevers in turbulent wind, where steady flow drives galloping and gusts add parametric forcing.</p></div>
+      <div class="card topic reveal"><h3>Iced Power Lines</h3><p>Ice turns a round conductor into a non-circular section. Galloping can then damage insulators, fittings and tower arms.</p></div>
+      <div class="card topic reveal"><h3>Wind Energy Harvesters</h3><p>The opposite goal: a piezoelectric cantilever with a prismatic tip is made to gallop to power wireless sensors.</p></div>
     </div>
 
     <h3 class="reveal" style="font-size:1.35rem;margin-bottom:8px">Research Experience</h3>
@@ -982,6 +1021,65 @@ footer a{color:#cfe0ec;text-decoration:none}
   }
   if(reduce){ for(let i=0;i<300;i++) frame(60); }
   else { (function loop(){ frame(40); requestAnimationFrame(loop); })(); }
+})();
+</script>
+<!-- Galloping animation: illustrative scaled model, HFE effect averaged over one fast cycle -->
+<script>
+(function(){
+  const c=document.getElementById('galArt'); if(!c) return;
+  const st=document.getElementById('galState'), bh=document.getElementById('galHfe'), bp=document.getElementById('galPlay');
+  const zeta2=0.04, aero=0.14, cub=0.10, gust=0.25, wg=2.0;   // damping, wind energy input, aerodynamic cubic term, gust
+  let hfe=false, play=!matchMedia('(prefers-reduced-motion: reduce)').matches, seen=true, q=0.9, v=0, t=0, last=0;
+  function step(h){
+    const U=1+gust*Math.cos(wg*t), B=hfe?1.2:0;               // B = speed of the fast base motion
+    const lin=aero*U-zeta2-1.5*cub*B*B/U;                     // averaging the cubic term adds damping
+    v+=h*(-q+lin*v-cub*v*v*v/U); q+=h*v; t+=h;
+  }
+  function draw(){
+    const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2), W=r.width, H=r.height;
+    if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d);}
+    const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0);
+    const bg=x.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#0b1f2e'); bg.addColorStop(1,'#1e4e6b'); x.fillStyle=bg; x.fillRect(0,0,W,H);
+    const S=Math.min(W/470,H/340), ox=W/2-80*S, oy=H/2-50*S, sh=hfe?1.6*Math.sin(t*23):0;
+    // project: a = along beam 0..1, y = up, z = across beam
+    const P=(a,y,z)=>[ox+(a*205+z+sh*.6)*S, oy+(a*92-y-sh)*S];
+    const poly=(p,f)=>{x.beginPath();p.forEach((k,i)=>i?x.lineTo(k[0],k[1]):x.moveTo(k[0],k[1]));x.closePath();x.fillStyle=f;x.fill();};
+    const bend=a=>q*26*(a*a*(6-4*a+a*a)/3);                    // cantilever shape
+    // wind, blowing across the beam from the right
+    for(let k=0;k<5;k++){
+      const a=.18+k*.2, A=P(a,0,0), x0=A[0]+128*S, x1=A[0]+58*S, y0=A[1]-8*S, ph=t*2.2+k;
+      x.beginPath(); for(let i=0;i<=40;i++){const X=x0+(x1-x0)*i/40,Y=y0+Math.sin(i*.32-ph)*5*S*(1-i/46);i?x.lineTo(X,Y):x.moveTo(X,Y);}
+      x.strokeStyle='rgba(159,216,232,.75)';x.lineWidth=1.6;x.stroke();
+      x.beginPath();x.moveTo(x1-8*S,y0);x.lineTo(x1+3*S,y0-5*S);x.lineTo(x1+3*S,y0+5*S);x.fillStyle='#9fd8e8';x.fill();
+    }
+    // clamped support
+    const B=(y,z,b)=>P(b?-.22:0,y,z);
+    poly([B(48,-34,1),B(48,58,1),B(48,58,0),B(48,-34,0)],'#8fa6b5'); poly([B(48,-34,1),B(48,-34,0),B(-42,-34,0),B(-42,-34,1)],'#3c5567');
+    poly([B(48,-34,0),B(48,58,0),B(-42,58,0),B(-42,-34,0)],'#6b8394');
+    // beam: undeformed outline, then solid beam
+    const w=36,h=13,n=28,E=(y,z,f)=>Array.from({length:n+1},(_,i)=>P(i/n,y+(f?bend(i/n):0),z));
+    x.setLineDash([5,5]);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.beginPath();E(0,w/2,0).forEach((k,i)=>i?x.lineTo(k[0],k[1]):x.moveTo(k[0],k[1]));x.stroke();x.setLineDash([]);
+    poly([...E(h,0,1),...E(0,0,1).reverse()],'#c94a22'); poly([...E(h,0,1),...E(h,w,1).reverse()],'#ff8a63');
+    const e=bend(1); poly([P(1,h+e,0),P(1,h+e,w),P(1,e,w),P(1,e,0)],'#ff6e40');
+    // labels
+    x.font='600 13px "Plus Jakarta Sans",sans-serif'; x.fillStyle='#eaf2f7';
+    x.fillText('Wind  U = Ū + u(t)',Math.min(ox+130*S,W-135),oy-30*S);
+    const bx=P(-.22,0,-34)[0]-14*S, by=P(-.11,0,0)[1];
+    x.strokeStyle=x.fillStyle=hfe?'#ff8a63':'rgba(255,255,255,.35)'; x.lineWidth=2;
+    const L=18*S+(hfe?2*Math.sin(t*23):0);
+    x.beginPath();x.moveTo(bx,by-L);x.lineTo(bx,by+L);x.stroke();
+    [-1,1].forEach(g=>{x.beginPath();x.moveTo(bx,by+g*(L+7));x.lineTo(bx-5,by+g*(L-1));x.lineTo(bx+5,by+g*(L-1));x.fill();});
+    x.fillText('HFE',bx-16,by-L-14);
+    x.fillStyle='rgba(234,242,247,.75)';x.font='500 13px "Plus Jakarta Sans",sans-serif';x.fillText('Illustrative, motion exaggerated',14,H-66);
+  }
+  function ui(){ st.textContent=hfe?'Galloping suppressed':'Galloping'; st.className='gal-state'+(hfe?'':' bad');
+    bh.textContent=hfe?'HFE on':'HFE off'; bh.setAttribute('aria-pressed',hfe); bp.textContent=play?'Pause':'Play'; }
+  bh.onclick=()=>{hfe=!hfe; if(!hfe&&Math.hypot(q,v)<.15) q=.2; ui(); if(!play) draw();};
+  bp.onclick=()=>{play=!play; ui();};
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;}).observe(c);
+  new ResizeObserver(draw).observe(c);
+  ui(); draw();
+  (function loop(n){ const dt=Math.min(.04,((n||0)-last)/1000); last=n||0; if(play&&seen){for(let i=0;i<10;i++) step(dt*.6); draw();} requestAnimationFrame(loop); })();
 })();
 </script>
 </body>
