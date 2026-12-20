@@ -166,6 +166,7 @@ section.block.alt{background:#fff}
 .g-media{position:relative;height:220px;background:#0b1f2e}
 .g-media video,.g-media img,.g-media canvas{width:100%;height:100%;object-fit:cover}
 .g-media video{object-fit:contain;background:#000}
+.g-media iframe{display:block;width:100%;height:100%;border:0}
 .g-tag{position:absolute;top:12px;left:12px;z-index:2;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink)}
 .g-body{padding:20px 22px 24px}
 .g-body h3{font-size:1.05rem;margin-bottom:6px}
@@ -516,8 +517,8 @@ footer a{color:#cfe0ec;text-decoration:none}
       </div>
 
       <div class="g-card reveal">
-        <!-- Replace this illustration with your own image: <img src="disc_brake.png" alt="..."> -->
-        <div class="g-media"><span class="g-tag">Model</span><canvas data-art="limitcycle"></canvas></div>
+        <!-- 3D disc brake: needs disc-brake.html in the same folder as this page -->
+        <div class="g-media"><span class="g-tag">Model</span><iframe src="disc-brake.html?embed" title="Interactive 3D disc brake showing friction-induced vibration" loading="lazy"></iframe></div>
         <div class="g-body"><h3>Friction-Induced Vibration</h3><p>A two-degree-of-freedom beam model of automotive disc brakes with parametric base excitation, showing Stribeck and mode-coupling instabilities.</p></div>
       </div>
     </div>

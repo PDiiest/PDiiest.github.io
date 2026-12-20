@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Disc brake squeal</title>
+<meta name="claude:search" content="Interactive 3D model of a car disc brake that shows friction-induced squeal. Drag to rotate it, explode it or see through the caliper, and change friction, disc speed and high-frequency dither to start or stop the vibration. Coral caliper and steel rotor on a navy ground, with a live vibration trace. Also a brake squeal simulator, mode coupling and Stribeck demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f2a3d;--ink:#eaf2f7;--panel:#0b1f2e;--on:#eaf2f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,#state{font-family:'Fraunces',Georgia,serif}h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:700}
+button,input{font:inherit}:focus-visible{outline:3px solid #ff8a63;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:100vh;min-height:100svh}
+.stage{position:relative;min-height:520px;overflow:hidden}
+.head{position:absolute;z-index:2;left:max(16px,3vw);top:24px;right:16px;pointer-events:none}
+.head p{max-width:36ch;margin-top:8px}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#c:active{cursor:grabbing}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:var(--ink);stroke-width:1.5}#lines circle{fill:var(--ink)}
+.tag{position:absolute;left:0;top:0;font-size:14px;line-height:1.25;font-weight:600;pointer-events:none;background:var(--bg);padding:3px 7px;border-radius:3px;white-space:nowrap}
+.tag span{display:block;font-weight:400}
+.view{position:absolute;z-index:2;left:max(16px,3vw);right:16px;bottom:20px;display:flex;flex-wrap:wrap;gap:8px}
+.view button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;font-weight:600;cursor:pointer}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+aside{background:var(--panel);color:var(--on);padding:24px 22px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+#state{font-size:30px;line-height:1.1;font-weight:700}#state.bad{color:#ff8a63}
+#why{min-height:4.5em;margin-top:6px}
+#trace{width:100%;height:96px;display:block}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pre button{min-height:48px;border:0;border-radius:4px;background:#1e3d59;color:var(--on);font-weight:600;font-size:15px;line-height:1.15;cursor:pointer;padding:4px}
+.pre button:hover{background:#2a5478}
+label{display:block;font-weight:600}label output{float:right;font-variant-numeric:tabular-nums}
+label small{display:block;font-size:14px;font-weight:400}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:#9fd8e8;cursor:pointer}
+.note{padding:36px max(16px,3vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;max-width:1300px}
+.note h2{font-size:20px;line-height:1.2;margin-bottom:6px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);min-height:0}.stage{height:max(560px,74vh)}aside{padding-inline:max(16px,3vw)}}
+@media(max-width:600px){.tag span{display:none}.view button{padding:0 10px;font-size:15px}}
+
+/* Small version used inside a gallery card: disc-brake.html?embed */
+.mini{display:none}
+.embed,.embed body{height:100%;overflow:hidden}.embed body{background:linear-gradient(135deg,#0b1f2e,#1e4e6b)}
+.embed main{display:block;height:100%;min-height:0}.embed .stage{height:100%;min-height:0}
+.embed :is(.head,aside,.note,.view,#tags,#lines){display:none}
+.embed .mini{display:flex;position:absolute;z-index:3;left:10px;right:10px;bottom:10px;gap:6px}
+.mini button,.mini a{font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #ffffff55;background:#0b1f2ecc;color:#fff;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.mini [aria-pressed=true]{background:#ff6e40;border-color:#ff6e40;color:#0b1f2e}.mini a{margin-left:auto}
+.embed #m-state{display:block;position:absolute;z-index:3;right:12px;top:12px;font-weight:700;font-size:14px;color:#9fd8e8}.embed #m-state.bad{color:#ff8a63}#m-state{display:none}
+</style>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed')</script>
+<main>
+<section class="stage" aria-label="3D disc brake">
+ <div class="head"><h1>Why a disc brake squeals</h1><p>Drag to look around. Pad motion is hugely exaggerated and slowed down.</p></div>
+ <canvas id="c" role="img" aria-label="3D model of a ventilated brake disc, red caliper, pads, piston and piezo actuator"></canvas>
+ <svg id="lines" aria-hidden="true"></svg><div id="tags"></div>
+ <div class="view"><button id="b-play" aria-pressed="false">Pause</button><button id="b-explode" aria-pressed="false">Explode</button><button id="b-xray" aria-pressed="false">See through caliper</button><button id="b-tags" aria-pressed="true">Labels</button></div>
+<div id="m-state"></div>
+ <div class="mini"><button id="m-dither" aria-pressed="false">Dither off</button><button id="m-play">Pause</button><a href="disc-brake.html" target="_blank" rel="noopener">Full model ↗</a></div>
+</section>
+<aside>
+ <div aria-live="polite"><div id="state">Starting</div><p id="why"></p></div>
+ <canvas id="trace" role="img" aria-label="Live trace of pad vibration"></canvas>
+ <div class="pre"><button id="p-quiet">Quiet stop</button><button id="p-squeal">Squeal</button><button id="p-dither">Squeal + dither</button></div>
+ <label for="mu">Friction level, μ<output id="o-mu"></output><input id="mu" type="range" min=".05" max=".7" step=".01" value=".45"></label>
+ <label for="v">Disc surface speed, v<output id="o-v"></output><input id="v" type="range" min=".2" max="2" step=".02" value="1"></label>
+ <label for="a">Dither velocity, aω/M<output id="o-a"></output><input id="a" type="range" min="0" max="3" step=".05" value="0"><small>Speed and dither are in the same scaled units.</small></label>
+</aside>
+</main>
+<section class="note">
+ <div><h2>Mode coupling</h2><p>Friction links sliding motion to pressing motion. When that link outweighs the elastic one, two pad motions lock together and feed on the disc's energy.</p></div>
+ <div><h2>Stribeck effect</h2><p>At low speed, friction drops as sliding gets faster. That acts like negative damping, so small wobbles grow.</p></div>
+ <div><h2>Dither</h2><p>A fast shake along the disc averages the friction. Once it is faster than the disc surface, average friction falls and its slope turns positive. Laboratory brakes usually put the piezo in the piston instead, pressing into the disc.</p></div>
+ <div><h2>What is calculated</h2><p>A scaled two-degree-of-freedom model with friction averaged over the dither cycle. Values are illustrative, not from a particular car. The 3D shape is a simplified floating caliper.</p></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),EMB=document.documentElement.classList.contains('embed');
+/* ---------- Physics: scaled 2-DOF model, x = along disc, y = into disc ---------- */
+const P={k1:1,k2:1,k:.2,c:.1,N0:1,vs:.5,drop:.3}, half=P.k/2; // theta = 45 deg
+const K11=P.k1+half,K22=P.k2+half;
+let mu=.45,v=1,A=0,S=[0,0,0,0];
+const sn=Array.from({length:32},(_,i)=>Math.sin((i+.5)/32*2*Math.PI));
+const fr=r=>Math.tanh(r/.03)*mu*(1-P.drop+P.drop*Math.exp(-Math.abs(r)/P.vs));
+const frAvg=r=>{if(A<.01)return fr(r);let s=0;for(const q of sn)s+=fr(r+A*q);return s/32};
+const rhs=s=>{const N=Math.max(0,P.N0+P.k2*s[1]);
+ return[s[2],s[3],-P.c*s[2]-K11*s[0]-half*s[1]+frAvg(v-s[2])*N,-P.c*s[3]-half*s[0]-half*s[1]+P.N0-N]};
+function step(h){const a=rhs(S),m=S.map((q,i)=>q+h/2*a[i]),b=rhs(m);S=S.map((q,i)=>q+h*b[i])}
+function rest(){const m=frAvg(v),b=half-m*P.k2,d=K11*K22-b*half;return[m*P.N0*K22/d,-half*m*P.N0/d,0,0]}
+function stable(withSlope){const m=frAvg(v),e=rest(),h=.06,sl=(frAvg(v+h)-frAvg(v-h))/(2*h);
+ const d1=P.c+(withSlope?sl*(P.N0+P.k2*e[1]):0),d2=P.c,a3=d1+d2,a2=K11+K22+d1*d2,a1=d1*K22+d2*K11,a0=K11*K22-half*(half-m*P.k2);
+ return a3>0&&a1>0&&a0>0&&a3*a2*a1-a1*a1-a3*a3*a0>0}
+window.brakeModel={set(m,w,d){mu=m;v=w;A=d;S=rest();S[0]+=.01},run(t){let p=0;const e=rest();for(let i=0;i<t/.02;i++){step(.02);if(i>t/.02-600)p=Math.max(p,Math.abs(S[0]-e[0]))}return p},stable};
+
+/* ---------- Geometry ---------- */
+const std=(color,metalness,roughness,o)=>new THREE.MeshStandardMaterial({color:new THREE.Color(color).convertSRGBToLinear(),metalness,roughness,...o});
+const M={steel:std(0xb9bcc0,.9,.32),cast:std(0x55575a,.6,.6),red:std(0xf0481c,.25,.35),lining:std(0x2c2926,.1,.95),plate:std(0x1c1d1f,.6,.5),chrome:std(0xe8e8ea,1,.15),bolt:std(0x8b8d90,.9,.35),piezoA:std(0xf0e6cf,.05,.5),piezoB:std(0xb5662a,.9,.3)};
+const add=(g,geo,m,name,x=0,y=0,z=0)=>{geo.deleteAttribute('uv');const o=new THREE.Mesh(geo,m);o.name=name;o.position.set(x,y,z);g.add(o);return o};
+const ext=(s,d,b=.03)=>new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:24}).translate(0,0,b-d/2);
+const arc=(r1,r2,deg)=>{const s=new THREE.Shape(),t=deg*Math.PI/180,q=Math.PI/2;s.absarc(0,0,r2,q+t,q-t,true);s.absarc(0,0,r1,q-t,q+t,false);s.closePath();return s};
+const cylZ=(r,h,n=48,r2=r)=>new THREE.CylinderGeometry(r,r2,h,n).rotateX(Math.PI/2);
+const grp=(p,n)=>{const g=new THREE.Group();g.name=n;p.add(g);return g};
+function buildBrake(){
+ const root=new THREE.Group();root.name='DiscBrake';
+ const rotor=grp(root,'Rotor');
+ const ring=new THREE.Shape();ring.absarc(0,0,3,0,Math.PI*2,false);
+ const hole=(x,y,r)=>{const n=r>1?96:14,h=new THREE.Path(Array.from({length:n+1},(_,i)=>new THREE.Vector2(x+r*Math.cos(i/n*2*Math.PI),y-r*Math.sin(i/n*2*Math.PI))));ring.holes.push(h)};
+ hole(0,0,1.72);
+ for(let i=0;i<14;i++)for(let j=0;j<3;j++){const t=(i+j*.28)/14*Math.PI*2,r=2.06+j*.33;hole(Math.cos(t)*r,Math.sin(t)*r,.055)}
+ const face=new THREE.ExtrudeGeometry(ring,{depth:.12,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:1,curveSegments:96}).translate(0,0,-.06);
+ add(rotor,face,M.steel,'FaceOuter',0,0,.15);add(rotor,face,M.steel,'FaceInner',0,0,-.15);
+ const vane=new THREE.BoxGeometry(1.15,.06,.2);
+ for(let i=0;i<40;i++){const t=i/40*Math.PI*2,m=add(rotor,vane,M.cast,'Vane'+i,Math.cos(t)*2.36,Math.sin(t)*2.36,0);m.rotation.z=t+.25}
+ add(rotor,new THREE.LatheGeometry([[1.8,-.1],[1.8,.1],[1.5,.16],[1.42,.62],[1.34,.7],[.52,.7],[.5,.6],[1.28,.58],[1.34,.1],[1.5,-.1],[1.8,-.1]].map(p=>new THREE.Vector2(...p)),96).rotateX(Math.PI/2),Object.assign(M.cast,{side:THREE.DoubleSide}),'Hat');
+ add(rotor,cylZ(.5,1.1),M.bolt,'Hub',0,0,.35);add(rotor,cylZ(.34,.14,48,.4),M.cast,'HubCap',0,0,.96);
+ for(let i=0;i<5;i++){const t=i/5*Math.PI*2+.3,x=Math.cos(t)*.93,y=Math.sin(t)*.93;add(rotor,cylZ(.085,.7,20),M.bolt,'Stud'+i,x,y,.98);add(rotor,cylZ(.17,.06,6),M.bolt,'Seat'+i,x,y,.72)}
+ const cal=grp(root,'CaliperAssembly');cal.rotation.z=-.62;
+ // pads
+ const lin=ext(arc(1.95,2.9,21),.26,.02),bp=ext(arc(1.9,2.98,25),.12,.015);
+ const padO=grp(cal,'PadOuter'),padI=grp(cal,'PadInner');
+ add(padO,lin,M.lining,'LiningOuter',0,0,.36);add(padO,bp,M.plate,'BackingOuter',0,0,.55);
+ add(padI,lin,M.lining,'LiningInner',0,0,-.36);add(padI,bp,M.plate,'BackingInner',0,0,-.55);
+ // caliper body
+ const body=grp(cal,'CaliperBody');
+ add(body,ext(arc(3.1,3.55,27),2.5,.07),M.red,'Bridge',0,0,-.1);
+ const f=new THREE.Shape();f.moveTo(-1.35,3.3);f.lineTo(-1.1,2.1);f.quadraticCurveTo(-1.02,1.86,-.8,1.86);f.lineTo(-.42,1.86);f.quadraticCurveTo(-.3,2.75,0,2.78);f.quadraticCurveTo(.3,2.75,.42,1.86);f.lineTo(.8,1.86);f.quadraticCurveTo(1.02,1.86,1.1,2.1);f.lineTo(1.35,3.3);f.closePath();
+ add(body,ext(f,.42,.06),M.red,'Fingers',0,0,.86);
+ const bk=new THREE.Shape();bk.moveTo(-1.35,3.3);bk.lineTo(-.85,1.95);bk.quadraticCurveTo(0,1.35,.85,1.95);bk.lineTo(1.35,3.3);bk.closePath();
+ const bore=new THREE.Path();bore.absarc(0,2.42,.5,0,Math.PI*2,true);bk.holes.push(bore);
+ add(body,ext(bk,.55,.05),M.red,'Back',0,0,-1.03);
+ add(body,cylZ(.68,.5),M.red,'Bore',0,2.42,-1.5);add(body,cylZ(.5,.1,48,.4),M.red,'BoreCap',0,2.42,-1.79);
+ const nip=add(body,new THREE.CylinderGeometry(.05,.07,.35,12),M.chrome,'BleedNipple',.45,3.65,-1.05);nip.rotation.z=-.25;
+ const piston=grp(cal,'Piston');add(piston,cylZ(.47,.75),M.chrome,'PistonBody',0,2.42,-.99);
+ // bracket with abutments
+ const br=grp(cal,'Bracket');
+ for(const s of[-1,1]){
+  const e=add(br,new THREE.BoxGeometry(.3,1.0,1.7),M.cast,'Abutment'+s,s*1.95,2.15,-.1);e.rotation.z=-s*.42;
+  const pin=add(br,cylZ(.1,1.5,20),M.chrome,'SlidePin'+s,s*1.83,2.95,-.75);pin.rotation.z=0;
+  add(br,cylZ(.2,.14,6),M.bolt,'PinBolt'+s,s*1.83,2.95,-1.55);
+  const ear=new THREE.Shape();ear.moveTo(s*1.2,3.3);ear.lineTo(s*1.85,3.2);ear.lineTo(s*2.05,2.9);ear.lineTo(s*1.8,2.68);ear.lineTo(s*1.0,2.6);ear.closePath();
+  add(body,ext(ear,.22,.03),M.red,'Ear'+s,0,0,-1.3)}
+ const rail=add(br,ext(arc(1.35,1.75,48),.2,.03),M.cast,'Rail',0,0,-.95);
+ // piezo, pushes along the disc
+ const pz=grp(cal,'PiezoActuator');pz.position.set(-1.48,2.28,.55);pz.rotation.z=.42;
+ for(let i=0;i<9;i++)add(pz,new THREE.CylinderGeometry(.15,.15,.062,28).rotateZ(Math.PI/2),i%2?M.piezoB:M.piezoA,'Layer'+i,-.27+i*.066,0,0);
+ add(pz,new THREE.CylinderGeometry(.19,.19,.06,28).rotateZ(Math.PI/2),M.chrome,'EndCap',-.34,0,0);
+ return{root,rotor,cal,padO,padI,body,piston,br,pz}}
+const B=buildBrake();window.brake=B;
+
+/* ---------- Scene ---------- */
+const cv=$('c');let ren;
+try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.querySelector('.head p').textContent='This browser could not start 3D graphics. The controls and vibration trace still work.'}
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(-5.2,2.6,11.5);
+scene.add(B.root);
+const key=new THREE.DirectionalLight(0xfff3dd,1.7);key.position.set(-4,7,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5,far:25});key.shadow.bias=-.0008;key.shadow.normalBias=.03;scene.add(key);
+B.root.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});
+let orb;
+if(ren){ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ const room=new THREE.Scene(),lamp=(c,i,w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)};
+ room.background=new THREE.Color(0x1d1b16);lamp(0xffffff,5,7,3,0,9,3);lamp(0xffffff,3.5,2,9,-9,2,4);lamp(0xffe2a0,2,3,7,9,1,2);lamp(0xffffff,1.3,9,1.2,0,-2,10);
+ const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(room,.03).texture;
+ orb=new THREE.OrbitControls(cam,cv);orb.enablePan=false;orb.enableZoom=false;orb.enableDamping=true;orb.minPolarAngle=.4;orb.maxPolarAngle=2.6;cv.style.touchAction='pan-y';if(EMB&&matchMedia('(pointer:coarse)').matches)orb.enabled=false}
+
+/* ---------- Labels ---------- */
+const L=[['Disc','moving belt, v',()=>B.rotor,[-2.35,-.9,.25],[-1,1]],['Pad','mass M, contact k₂',()=>B.padO,[-.05,2.25,.62],[-1.35,.45]],['Piezo','excitation aω²',()=>B.pz,[-.1,.1,.15],[-1,-.62]],['Caliper','clamp load N, damping c₂',()=>B.body,[.5,3.5,.7],[.2,-1]],['Bracket','holding stiffness k₁, c₁',()=>B.br,[2.0,1.9,.75],[.55,.95]]];
+$('tags').innerHTML=L.map(l=>`<div class="tag">${l[0]}<span>${l[1]}</span></div>`).join('');
+$('lines').innerHTML=L.map(()=>'<line/><circle r="4"/>').join('');
+const tg=[...$('tags').children],ln=[...$('lines').querySelectorAll('line')],ci=[...$('lines').querySelectorAll('circle')],vec=new THREE.Vector3();
+let W=1,H=1,tags=!EMB;
+function size(){const r=cv.parentNode.getBoundingClientRect();W=r.width;H=r.height;if(ren)ren.setSize(W,H,false);cam.aspect=W/H;
+ EMB?cam.setViewOffset(W,H,H*.17,-H*.2,W,H):cam.setViewOffset(W,H,0,-H*(W<600?.02:.05),W,H);cam.updateProjectionMatrix()}
+let dist=12.8;
+function fit(){const t=Math.tan(16*Math.PI/180),need=(3.55+ex*1.1)/t;dist=Math.max(need*1.27,need*1.12/(W/H));if(EMB)dist=need*.86;cam.position.setLength(dist)}
+function labels(){L.forEach((l,i)=>{vec.set(...l[3]);l[2]().localToWorld(vec);vec.project(cam);const hide=i===4&&ex>.4?'hidden':'';tg[i].style.visibility=ln[i].style.visibility=ci[i].style.visibility=hide;const x=(vec.x+1)/2*W,y=(1-vec.y)/2*H,off=Math.min(W,H)*.14,w=tg[i].offsetWidth,h=tg[i].offsetHeight;
+ const tx=Math.max(8,Math.min(W-w-8,x+l[4][0]*off-w/2)),ty=Math.max(W<600?132:112,Math.min(H-h-(W<600?132:76),y+l[4][1]*off-h/2));
+ tg[i].style.transform=`translate(${tx}px,${ty}px)`;ln[i].setAttribute('x1',x);ln[i].setAttribute('y1',y);ln[i].setAttribute('x2',tx+w/2);ln[i].setAttribute('y2',ty+h/2);ci[i].setAttribute('cx',x);ci[i].setAttribute('cy',y)})}
+
+/* ---------- Controls ---------- */
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches,exT=0,ex=0,hist=[];
+function read(){mu=+$('mu').value;v=+$('v').value;A=+$('a').value;$('o-mu').textContent=mu.toFixed(2);$('o-v').textContent=v.toFixed(2);$('o-a').textContent=A.toFixed(2);
+ const ok=stable(true),mc=!stable(false),s=$('state');s.textContent=ok?'Quiet':'Squealing';s.className=$('m-state').className=ok?'':'bad';$('m-state').textContent=s.textContent;$('m-dither').setAttribute('aria-pressed',A>0);$('m-dither').textContent=A>0?'Dither on':'Dither off';
+ $('why').textContent=ok?(A>v?'Dither outruns the disc surface, so average friction is too weak to drive the vibration.':'Damping wins. Any wobble of the pad dies away.'):mc?'Mode coupling: friction ties sliding and pressing together, and the vibration grows until the pad sticks or lifts.':'Stribeck effect: friction falls with speed here, which cancels the damping.';if(!play)draw()}
+const set=(m,w,d)=>{$('mu').value=m;$('v').value=w;$('a').value=d;read()};
+for(const i of['mu','v','a'])$(i).addEventListener('input',read);
+$('p-quiet').onclick=()=>set(.15,1.2,0);$('p-squeal').onclick=()=>{set(.45,1,0);kick()};$('p-dither').onclick=()=>set(.45,1,2);
+const kick=()=>{const e=rest();if(Math.hypot(S[0]-e[0],S[1]-e[1])<.15)S[0]+=.2};
+const tog=(id,fn)=>$(id).onclick=()=>{const b=$(id),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on,b);if(!play)draw()};
+const playBtn=()=>{$('b-play').textContent=$('m-play').textContent=play?'Pause':'Play'};playBtn();$('b-play').removeAttribute('aria-pressed');
+$('b-play').onclick=()=>{play=!play;playBtn()};
+$('m-play').onclick=()=>$('b-play').click();$('m-dither').onclick=()=>$(A>0?'p-squeal':'p-dither').click();
+tog('b-explode',on=>exT=on?1:0);
+const redX=M.red.clone();redX.transparent=true;redX.opacity=.22;redX.depthWrite=false;
+tog('b-xray',on=>B.body.traverse(o=>{if(o.isMesh){o.material=on?redX:M.red;o.castShadow=!on}}));
+tog('b-tags',on=>{tags=on;$('tags').style.display=$('lines').style.display=on?'':'none'});
+
+/* ---------- Draw ---------- */
+let t=0;const tr=$('trace'),g=tr.getContext('2d');
+function pose(){const e=rest(),x=(S[0]-e[0])*.16,y=(S[1]-e[1])*.1,d=A*.012*Math.sin(t*70);
+ B.padO.position.set(x+d,0,-y+ex*1.1);B.padI.position.set(x+d,0,y-ex*1.0);
+ B.body.position.set(x*.15,ex*1.3,-y*.5+ex*.35);B.piston.position.set(0,0,y-ex*1.9);B.br.position.set(0,-ex*.1,-ex*1.5);B.pz.position.set(-1.48+d*.5-ex*.9,2.28,.55+ex*1.1);B.pz.scale.x=1+d*1.5}
+function trace(){const r=devicePixelRatio||1,w=tr.clientWidth,h=tr.clientHeight;if(tr.width!==Math.round(w*r)){tr.width=w*r;tr.height=h*r}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.strokeStyle='#35566e';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();
+ g.strokeStyle=stable(true)?'#9fd8e8':'#ff8a63';g.lineWidth=2;g.beginPath();hist.forEach((q,i)=>{const X=w-(hist.length-1-i)*w/360,Y=h/2-Math.max(-1,Math.min(1,q/1.5))*(h/2-3);i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke()}
+function draw(){pose();if(orb)orb.update();if(ren)ren.render(scene,cam);if(tags)labels();trace()}
+let acc=0;
+function advance(dt){t+=dt;acc+=dt*13;while(acc>.02){step(.02);acc-=.02}hist.push(S[0]-rest()[0]);if(hist.length>360)hist.shift();B.rotor.rotation.z-=dt*v*.9}
+let last=0,seen=true;const vis=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});vis.observe(cv);
+function loop(n){const dt=Math.min(.04,(n-last)/1000);last=n;if(!seen){requestAnimationFrame(loop);return}if(play)advance(dt);if(Math.abs(exT-ex)>.001){ex+=(exT-ex)*Math.min(1,dt*6);fit()}draw();if(!window.hold)requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{size();fit();draw()});
+S=rest();S[0]+=.2;read();for(let i=0;i<360;i++)advance(1/60);
+size();fit();ro.observe(cv.parentNode);requestAnimationFrame(loop);
+window.still=(explode,n=0)=>{exT=ex=explode;for(let i=0;i<n;i++)advance(1/60);fit();draw()};
+}
+</script>
+</body></html>
