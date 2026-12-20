@@ -159,6 +159,11 @@ section.block.alt{background:#fff}
 .inst img{height:32px;width:auto;object-fit:contain}
 .tl-body p{margin:0;font-size:.95rem}
 
+/* ---------- Application cards with 3D models ---------- */
+.gal.app3d .fa{min-height:560px}
+.app3d .fa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (min-width:1001px){.app3d{grid-template-columns:1fr 1.15fr}}
+
 /* ---------- Galloping topic ---------- */
 .gal .fa{min-height:340px}
 .gal-state{position:absolute;right:16px;top:14px;font-weight:700;font-size:.88rem;color:#9fd8e8}
@@ -478,6 +483,39 @@ footer a{color:#cfe0ec;text-decoration:none}
       <div class="card topic reveal"><h3>Towers and Bridge Pylons</h3><p>Tall prismatic cantilevers in turbulent wind, where steady flow drives galloping and gusts add parametric forcing.</p></div>
       <div class="card topic reveal"><h3>Iced Power Lines</h3><p>Ice turns a round conductor into a non-circular section. Galloping can then damage insulators, fittings and tower arms.</p></div>
       <div class="card topic reveal"><h3>Wind Energy Harvesters</h3><p>The opposite goal: a piezoelectric cantilever with a prismatic tip is made to gallop to power wireless sensors.</p></div>
+    </div>
+
+    <!-- ===== Potential applications: needs research-models.html in the same folder ===== -->
+    <h3 class="reveal" style="font-size:1.35rem;margin-bottom:8px">Potential Applications</h3>
+    <p class="reveal" style="margin:0;color:var(--muted)">Two engineering problems where my work on high-frequency excitation (HFE) could be used. Both models are interactive and illustrative.</p>
+    <div class="card feature gal app3d reveal" id="app-gyro">
+      <div class="ft">
+        <span class="pill">Application · MEMS</span>
+        <h3>Vibrational Resonance in Tilted MEMS Structures</h3>
+        <p>MEMS gyroscopes sense rotation through the tiny motion of a vibrating mass. Slow rotation gives a very weak signal that is easily lost.</p>
+        <p>If the mass hangs on <b>tilted beams</b>, it has two stable rest positions. A weak signal alone cannot move it between them. A suitable <b>high-frequency shake</b> lowers the barrier, so the mass follows the signal with a much larger swing. This is vibrational resonance.</p>
+        <ul class="gal-list">
+          <li><b>Possible uses:</b> gyroscopes, accelerometers and other sensors of weak, slow signals.</li>
+          <li><b>Key point:</b> there is a best HFE strength. Too little or too much loses the gain.</li>
+        </ul>
+        <div class="meta"><a class="chip" target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cnsns.2023.107386">Related paper ↗</a></div>
+      </div>
+      <div class="fa"><iframe src="research-models.html?show=gyro&amp;embed" title="Interactive 3D MEMS gyroscope with tilted beams showing vibrational resonance" loading="lazy"></iframe></div>
+    </div>
+
+    <div class="card feature gal app3d reveal" id="app-suspension">
+      <div class="ft">
+        <span class="pill">Application · Vehicle Dynamics</span>
+        <h3>Vibrational Control in Vehicle Suspension</h3>
+        <p>On a smooth road a damper moves so slowly that internal friction can lock it. The spring is then bypassed, and small road vibrations reach the passengers.</p>
+        <p>A small, fast shake at the top mount <b>averages out the friction</b>, so it behaves like smooth viscous damping. The damper moves freely again and the spring can isolate the car body.</p>
+        <ul class="gal-list">
+          <li><b>Possible uses:</b> ride comfort in cars, seats and cabins with friction-limited dampers.</li>
+          <li><b>Key point:</b> the shake must be faster than the sliding speed inside the damper.</li>
+        </ul>
+        <div class="meta"><a class="chip" target="_blank" rel="noopener" href="https://doi.org/10.1177/1077546319889866">Related paper ↗</a></div>
+      </div>
+      <div class="fa"><iframe src="research-models.html?show=suspension&amp;embed" title="Interactive 3D car suspension showing friction reduction by high-frequency excitation" loading="lazy"></iframe></div>
     </div>
 
     <h3 class="reveal" style="font-size:1.35rem;margin-bottom:8px">Research Experience</h3>
