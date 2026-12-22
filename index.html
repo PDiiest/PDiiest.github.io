@@ -213,6 +213,24 @@ a.chip:hover{background:var(--ink);color:#fff}
 .todo{border-style:dashed;background:#fcfcfd}
 .todo .t{color:var(--muted)}
 
+/* ---------- Reviewer covers ---------- */
+.rev-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.rev-note{flex:0 1 230px;margin:0;color:var(--muted);font-size:.95rem}
+.rev-note b{color:var(--ink);font-family:'Fraunces',serif;font-size:1.6rem;display:block;line-height:1.1}
+.covers{flex:1 1 520px;display:flex;flex-wrap:wrap;gap:12px}
+.cover{position:relative;flex:none;width:66px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;
+  background:linear-gradient(160deg,var(--c,#1e3d59),#0b1f2e);box-shadow:0 4px 12px rgba(15,42,61,.18);
+  transition:transform .2s,box-shadow .2s;text-decoration:none}
+.cover:hover,.cover:focus-visible{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 22px rgba(15,42,61,.28)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.cover .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:4px;
+  color:#fff;font:700 .62rem/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em}
+.cover .ph::before{content:"";position:absolute;left:6px;right:6px;top:8px;height:2px;background:rgba(255,255,255,.5)}
+@media (max-width:760px){
+  .covers{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:thin}
+  .cover{width:58px;scroll-snap-align:start}
+}
+
 /* ---------- Teaching ---------- */
 .course-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .course-list span{font-size:.82rem;padding:5px 12px;border-radius:8px;background:#f1f4f7;border:1px solid var(--line)}
@@ -322,6 +340,7 @@ footer a{color:#cfe0ec;text-decoration:none}
     <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3v6h6v3"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.8-1.8"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
   </defs>
 </svg>
@@ -715,6 +734,43 @@ footer a{color:#cfe0ec;text-decoration:none}
         <div class="v">Indian Design Patent No. 418378-001 · granted 12 July 2024</div>
         <div class="meta"><span class="chip hot">IN Design Patent</span></div>
       </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEER REVIEW ================= -->
+<!-- Covers load from the publishers. If one is missing, a coloured tile is shown instead.
+     For Journal of Vibration and Control and ASME Letters, save a cover image as covers/jvc.jpg and covers/asme-ldsc.jpg -->
+<section class="block" id="reviewer" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-icon"><svg><use href="#i-review"/></svg></div>
+      <div><h2>Peer Review</h2><p>Active reviewer for international journals</p></div>
+    </div>
+    <div class="card rev-wrap reveal">
+      <p class="rev-note"><b>10 journals</b>I review manuscripts on nonlinear dynamics, vibration, control and applied mechanics.</p>
+      <div class="covers">
+        <a class="cover" href="https://link.springer.com/journal/11071" target="_blank" rel="noopener" title="Nonlinear Dynamics" aria-label="Nonlinear Dynamics" style="--c:#1f4e79">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/11071.jpg" alt="Nonlinear Dynamics cover" loading="lazy" onerror="this.remove()"><span class="ph">NODY</span></a>
+        <a class="cover" href="https://link.springer.com/journal/40435" target="_blank" rel="noopener" title="International Journal of Dynamics and Control" aria-label="International Journal of Dynamics and Control" style="--c:#2a6f86">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/40435.jpg" alt="International Journal of Dynamics and Control cover" loading="lazy" onerror="this.remove()"><span class="ph">IJDC</span></a>
+        <a class="cover" href="https://link.springer.com/journal/419" target="_blank" rel="noopener" title="Archive of Applied Mechanics" aria-label="Archive of Applied Mechanics" style="--c:#7a3b2e">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/419.jpg" alt="Archive of Applied Mechanics cover" loading="lazy" onerror="this.remove()"><span class="ph">AAM</span></a>
+        <a class="cover" href="https://www.nature.com/srep/" target="_blank" rel="noopener" title="Scientific Reports" aria-label="Scientific Reports" style="--c:#3c3c3c">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/41598.jpg" alt="Scientific Reports cover" loading="lazy" onerror="this.remove()"><span class="ph">SREP</span></a>
+        <a class="cover" href="https://link.springer.com/journal/41683" target="_blank" rel="noopener" title="ISSS Journal of Micro and Smart Systems" aria-label="ISSS Journal of Micro and Smart Systems" style="--c:#4b6b3a">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/41683.jpg" alt="ISSS Journal of Micro and Smart Systems cover" loading="lazy" onerror="this.remove()"><span class="ph">JMSS</span></a>
+        <a class="cover" href="https://link.springer.com/journal/40819" target="_blank" rel="noopener" title="International Journal of Applied and Computational Mathematics" aria-label="International Journal of Applied and Computational Mathematics" style="--c:#5b4a8b">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/40819.jpg" alt="International Journal of Applied and Computational Mathematics cover" loading="lazy" onerror="this.remove()"><span class="ph">IJACM</span></a>
+        <a class="cover" href="https://link.springer.com/journal/40997" target="_blank" rel="noopener" title="Iranian Journal of Science and Technology, Transactions of Mechanical Engineering" aria-label="Iranian Journal of Science and Technology, Transactions of Mechanical Engineering" style="--c:#8a5a1f">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/40997.jpg" alt="Iranian Journal of Science and Technology, Transactions of Mechanical Engineering cover" loading="lazy" onerror="this.remove()"><span class="ph">IJST-ME</span></a>
+        <a class="cover" href="https://link.springer.com/journal/11012" target="_blank" rel="noopener" title="Meccanica" aria-label="Meccanica" style="--c:#264653">
+          <img src="https://media.springernature.com/w153/springer-static/cover/journal/11012.jpg" alt="Meccanica cover" loading="lazy" onerror="this.remove()"><span class="ph">MECC</span></a>
+        <a class="cover" href="https://journals.sagepub.com/home/jvc" target="_blank" rel="noopener" title="Journal of Vibration and Control" aria-label="Journal of Vibration and Control" style="--c:#9b2c2c">
+          <img src="covers/jvc.jpg" alt="Journal of Vibration and Control cover" loading="lazy" onerror="this.remove()"><span class="ph">JVC</span></a>
+        <a class="cover" href="https://asmedigitalcollection.asme.org/lettersdynsys" target="_blank" rel="noopener" title="ASME Letters in Dynamic Systems and Control" aria-label="ASME Letters in Dynamic Systems and Control" style="--c:#0b4f8a">
+          <img src="covers/asme-ldsc.jpg" alt="ASME Letters in Dynamic Systems and Control cover" loading="lazy" onerror="this.remove()"><span class="ph">ASME LDSC</span></a>
+      </div>
     </div>
   </div>
 </section>
